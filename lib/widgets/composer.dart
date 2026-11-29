@@ -312,16 +312,11 @@ class _ComposerState extends State<Composer> {
                   PositionedDirectional(
                     top: 4,
                     end: 4,
-                    child: Glass(
-                      level: GlassLevel.strong,
-                      borderRadius: theme.radii.full,
-                      child: IconButton.ghost(
-                        size: ButtonSize.sm,
-                        icon: const PhosphorIcon(PhosphorIconsBold.x),
-                        semanticLabel: 'Remove photo',
-                        onPressed: () =>
-                            setState(() => _photos.removeAt(index)),
-                      ),
+                    child: IconButton.glass(
+                      size: ButtonSize.sm,
+                      icon: const PhosphorIcon(PhosphorIconsBold.x),
+                      semanticLabel: 'Remove photo',
+                      onPressed: () => setState(() => _photos.removeAt(index)),
                     ),
                   ),
                 ],

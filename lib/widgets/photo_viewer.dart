@@ -86,17 +86,10 @@ class _PhotoViewerState extends State<PhotoViewer> {
                 end: 12,
                 child: Row(
                   children: [
-                    Glass(
-                      level: GlassLevel.strong,
-                      borderRadius: theme.radii.full,
-                      child: IconButton.ghost(
-                        icon: const PhosphorIcon(
-                          PhosphorIconsBold.x,
-                          color: white,
-                        ),
-                        semanticLabel: 'Close',
-                        onPressed: () => Navigator.of(context).maybePop(),
-                      ),
+                    IconButton.glass(
+                      icon: const PhosphorIcon(PhosphorIconsBold.x),
+                      semanticLabel: 'Close',
+                      onPressed: () => Navigator.of(context).maybePop(),
                     ),
                     const Spacer(),
                     if (widget.photos.length > 1)
@@ -188,24 +181,19 @@ class _GlassReact extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final mine = context.social.reactionOf(post);
     final loved = mine == Reaction.love;
-    return Glass(
-      level: GlassLevel.strong,
-      borderRadius: theme.radii.full,
-      child: IconButton.ghost(
-        icon: PopIn(
-          visible: true,
-          key: ValueKey(loved),
-          child: PhosphorIcon(
-            loved ? PhosphorIconsFill.heart : PhosphorIconsRegular.heart,
-            color: loved ? Reaction.love.color : const Color(0xFFFFFFFF),
-          ),
+    return IconButton.glass(
+      icon: PopIn(
+        visible: true,
+        key: ValueKey(loved),
+        child: PhosphorIcon(
+          loved ? PhosphorIconsFill.heart : PhosphorIconsRegular.heart,
+          color: loved ? Reaction.love.color : null,
         ),
-        semanticLabel: loved ? 'Take back love' : 'Love',
-        onPressed: () => context.social.react(post, Reaction.love),
       ),
+      semanticLabel: loved ? 'Take back love' : 'Love',
+      onPressed: () => context.social.react(post, Reaction.love),
     );
   }
 }
