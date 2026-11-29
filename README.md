@@ -5,7 +5,7 @@ friends, groups, events, a marketplace and a messenger — built entirely
 from the widgets of [una](https://github.com/serverpod/una), a Flutter UI
 package.
 
-**Try it:** <https://docs.serverpod.dev/una_social/>
+**Try it:** <https://social.unakit.dev/>
 
 <p>
   <img src="docs/desktop.png" alt="Una Social on a desktop: the feed between shortcuts and contacts" width="72%">
