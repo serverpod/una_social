@@ -2,10 +2,10 @@
 
 A fictional social network — a feed with stories, reactions and comments,
 friends, groups, events, a marketplace and a messenger — built entirely
-from the widgets of [una](https://github.com/vlidholt/una), a Flutter UI
+from the widgets of [una](https://github.com/serverpod/una), a Flutter UI
 package.
 
-**Try it:** <https://vlidholt.github.io/una_social/>
+**Try it:** <https://docs.serverpod.dev/una_social/>
 
 <p>
   <img src="docs/desktop.png" alt="Una Social on a desktop: the feed between shortcuts and contacts" width="72%">

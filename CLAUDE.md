@@ -1,9 +1,9 @@
 # Working notes for `una_social`
 
 **Una Social** is a fictional social network built entirely from
-[`una`](https://github.com/vlidholt/una) widgets: one of the example apps
+[`una`](https://github.com/serverpod/una) widgets: one of the example apps
 that show the package in a real product. It deploys to
-<https://vlidholt.github.io/una_social/> on every push to `main`.
+<https://docs.serverpod.dev/una_social/> on every push to `main`.
 
 `una`'s own `CLAUDE.md` is the reference for the package — theme
 architecture, motion, glass, overlays, Flutter gotchas, test habits — and
