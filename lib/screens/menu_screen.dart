@@ -112,7 +112,7 @@ class MenuScreen extends StatelessWidget {
                 onTap: () => showSocialToast(
                   context,
                   'Una Social is a demo',
-                  description: 'Built with the una Flutter package.',
+                  description: 'Built with the Una kit Flutter package.',
                 ),
               ),
               ListTile(
