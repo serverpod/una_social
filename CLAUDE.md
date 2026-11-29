@@ -6,9 +6,9 @@ that show the package in a real product. It deploys to
 <https://docs.serverpod.dev/una_social/> on every push to `main`.
 
 `una`'s own `CLAUDE.md` is the reference for the package — theme
-architecture, motion, glass, overlays, Flutter gotchas, test habits — and
-the Demo (`vlidholt/una_demo`) is the sibling app these conventions come
-from.
+architecture, motion, glass, overlays, Flutter gotchas, test habits. Una
+Cowork, Una Banking, Una Dating and Una Scaffolding are sibling apps set
+up the same way.
 
 ## Depending on una
 
@@ -47,10 +47,6 @@ from.
 - Copy theme text styles (`theme.textTheme.small.copyWith(...)`), never a
   bare `TextStyle(fontWeight:)` for a whole text — inside a `TextSpan` of a
   styled `Text` is fine.
-- **A `Button` lays its label out at its natural width.** A label that may
-  not fit is a `ButtonLabel` (a `Flexible` text with an ellipsis) — except
-  in a `Button(expands: true)`, which already wraps its child in an
-  `Expanded`; a `Flexible` there is a parent-data error.
 - Nothing is a dead end: a control with nowhere to go answers with a toast.
 - **Photographs are `RevealImage`s** (`Photo` is one): a placeholder,
   then the exposure reveal. What the app can see coming is precached
@@ -71,5 +67,14 @@ from.
   notifications read. A post's buttons are below the fold at 1440 × 900:
   `reveal` scrolls them to the middle first (at the top they would be
   under the bar).
+- `test/account_menu_test.dart` opens the desktop account menu.
+- `test/chrome_test.dart` holds the desktop top bar to Home's width on a
+  wide window, and the comment field, the message composer and their
+  focus rings to pills.
+- `test/app_icons_test.dart` paints the logo mark;
+  `UPDATE_APP_ICONS=1 flutter test test/app_icons_test.dart` writes the
+  web icons from it.
+- `test/support.dart` has the shared helpers: window sizes, `pumpApp`,
+  `settle`, `goTo`, `push`.
 - `pumpAndSettle` never returns here (skeletons, stories, typing); pump
   fixed frames with `settle`.

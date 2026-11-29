@@ -428,7 +428,7 @@ class SharedEventCard extends StatelessWidget {
                           event,
                           rsvp == Rsvp.none ? Rsvp.interested : Rsvp.none,
                         ),
-                        child: ButtonLabel(
+                        child: Text(
                           rsvp == Rsvp.none ? 'Interested' : 'Saved',
                         ),
                       ),
@@ -587,16 +587,8 @@ class _ActionButton extends StatelessWidget {
             ? const EdgeInsets.symmetric(horizontal: 6)
             : null,
       ),
-      leading: PhosphorIcon(icon, color: color),
-      child: Flexible(
-        child: Text(
-          label,
-          style: TextStyle(color: color),
-          maxLines: 1,
-          softWrap: false,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ),
+      leading: PhosphorIcon(icon),
+      child: Text(label),
     );
   }
 }
@@ -792,10 +784,10 @@ class _CommentBubbleState extends State<CommentBubble> {
                       bottom: -8,
                       child: Container(
                         padding: const EdgeInsets.fromLTRB(2, 2, 6, 2),
-                        decoration: BoxDecoration(
+                        decoration: ShadowDecoration.box(
                           color: scheme.card,
                           borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
+                          shadows: [
                             BoxShadow(
                               color: const Color(0xFF000000)
                                   .withValues(alpha: .12),

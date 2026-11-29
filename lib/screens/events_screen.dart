@@ -41,13 +41,13 @@ class _EventsScreenState extends State<EventsScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (theme.isPhone) Gap.raw(theme.gap(GapSize.xs)),
+              if (theme.isPhone) const Gap.xs(),
               const PageTitle('Events', subtitle: 'Lisbon and nearby'),
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: SegmentedControl<_EventFilter>(
                   value: _filter,
-                  expand: theme.isPhone,
+                  expands: theme.isPhone,
                   onChanged: (value) => setState(() => _filter = value),
                   segments: const [
                     Segment(
@@ -219,7 +219,7 @@ class EventCard extends StatelessWidget {
                               ),
                               onPressed: () =>
                                   session.setRsvp(event, Rsvp.none),
-                              child: const ButtonLabel('Going'),
+                              child: const Text('Going'),
                             )
                           : Button.secondary(
                               leading: const PhosphorIcon(
@@ -235,7 +235,7 @@ class EventCard extends StatelessWidget {
                                   variant: ToastVariant.success,
                                 );
                               },
-                              child: const ButtonLabel('Going'),
+                              child: const Text('Going'),
                             ),
                     ),
                     Expanded(
@@ -252,7 +252,7 @@ class EventCard extends StatelessWidget {
                           event,
                           rsvp == Rsvp.interested ? Rsvp.none : Rsvp.interested,
                         ),
-                        child: const ButtonLabel('Interested'),
+                        child: const Text('Interested'),
                       ),
                     ),
                   ],

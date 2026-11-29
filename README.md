@@ -62,6 +62,10 @@ dependency_overrides:
     path: ../una
 ```
 
-## License
+`flutter analyze`, `flutter test` and
+`dart format --output=none --set-exit-if-changed lib test` are what CI
+runs.
+
+## Licence
 
 MIT; see [LICENSE](LICENSE).

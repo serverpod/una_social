@@ -91,7 +91,7 @@ class GroupsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (theme.isPhone) Gap.raw(theme.gap(GapSize.xs)),
+              if (theme.isPhone) const Gap.xs(),
               PageTitle(
                 'Groups',
                 subtitle: 'Your communities, all in one place.',
@@ -411,7 +411,7 @@ class GroupPage extends StatelessWidget {
                                           ),
                                           onPressed: () =>
                                               session.toggleMembership(group),
-                                          child: const ButtonLabel('Joined'),
+                                          child: const Text('Joined'),
                                         )
                                       : Button(
                                           leading: const PhosphorIcon(
@@ -419,7 +419,7 @@ class GroupPage extends StatelessWidget {
                                           ),
                                           onPressed: () =>
                                               session.toggleMembership(group),
-                                          child: ButtonLabel(
+                                          child: Text(
                                             group.private
                                                 ? 'Request to join'
                                                 : 'Join group',

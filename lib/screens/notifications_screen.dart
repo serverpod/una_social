@@ -71,7 +71,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (theme.isPhone) Gap.raw(theme.gap(GapSize.xs)),
+              if (theme.isPhone) const Gap.xs(),
               PageTitle(
                 'Notifications',
                 actions: [

@@ -15,10 +15,6 @@ extension SocialMetrics on ThemeData {
 
   double get avatarSm => (avatarMd * .8).roundToDouble();
 
-  double get avatarXs => (avatarMd * .6).roundToDouble();
-
-  double get avatarLg => (avatarMd * 1.4).roundToDouble();
-
   /// The page margin on this form factor.
   double get margin =>
       (layoutTheme.pagePadding ?? const EdgeInsets.all(16)).horizontal / 2;
@@ -313,10 +309,10 @@ class DateTile extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
+      decoration: ShadowDecoration.box(
         color: scheme.card,
         borderRadius: theme.radii.md,
-        boxShadow: [
+        shadows: [
           BoxShadow(
             color: const Color(0xFF000000).withValues(alpha: .12),
             blurRadius: 8,
@@ -407,23 +403,4 @@ class Reveal extends StatelessWidget {
       child: child,
     );
   }
-}
-
-/// A button's label that gives way with an ellipsis when the button is
-/// narrower than its text: a [Button] lays its child out at its natural
-/// width.
-class ButtonLabel extends StatelessWidget {
-  const ButtonLabel(this.text, {super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Flexible(
-    child: Text(
-      text,
-      maxLines: 1,
-      softWrap: false,
-      overflow: TextOverflow.ellipsis,
-    ),
-  );
 }

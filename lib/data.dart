@@ -162,8 +162,6 @@ abstract final class People {
     zara,
     mei,
   ];
-
-  static Person byId(String id) => all.firstWhere((person) => person.id == id);
 }
 
 /// The reactions a post takes.

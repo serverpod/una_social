@@ -39,7 +39,7 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (theme.isPhone) Gap.raw(theme.gap(GapSize.xs)),
+          if (theme.isPhone) const Gap.xs(),
           PageTitle(
             'Marketplace',
             subtitle: 'Lisbon · within 20 km',
@@ -299,7 +299,7 @@ class ListingPage extends StatelessWidget {
                       session.openChatWith(listing.seller);
                       context.leaveTo(Destination.messages);
                     },
-                    child: const ButtonLabel('Message seller'),
+                    child: const Text('Message seller'),
                   ),
                 ),
                 Button.secondary(
@@ -310,7 +310,7 @@ class ListingPage extends StatelessWidget {
                     color: saved ? Reaction.love.color : null,
                   ),
                   onPressed: () => session.toggleListingSaved(listing),
-                  child: ButtonLabel(saved ? 'Saved' : 'Save'),
+                  child: Text(saved ? 'Saved' : 'Save'),
                 ),
               ],
             ),

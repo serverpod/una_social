@@ -77,7 +77,7 @@ class ComposerCard extends StatelessWidget {
         onPressed: onPressed,
         style: ButtonTheme(foregroundColor: scheme.mutedForeground),
         leading: PhosphorIcon(icon, color: color),
-        child: ButtonLabel(label),
+        child: Text(label),
       ),
     );
 

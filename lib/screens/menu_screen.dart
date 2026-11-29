@@ -29,7 +29,7 @@ class MenuScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Gap.raw(theme.gap(GapSize.xs)),
+          const Gap.xs(),
           const PageTitle('Menu'),
           Card(
             style: CardTheme(padding: EdgeInsets.all(theme.gap(GapSize.md))),
@@ -209,7 +209,7 @@ class SavedScreen extends StatelessWidget {
                         Button.outline(
                           onPressed: () =>
                               context.leaveTo(Destination.marketplace),
-                          child: const ButtonLabel('Browse Marketplace'),
+                          child: const Text('Browse Marketplace'),
                         ),
                       ],
                     ),

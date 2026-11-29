@@ -155,7 +155,7 @@ class _ChatsListState extends State<_ChatsList> {
               ? null
               : EdgeInsets.symmetric(vertical: theme.gap(GapSize.md)),
           children: [
-            if (phone) Gap.raw(theme.gap(GapSize.sm)),
+            if (phone) const Gap.sm(),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: margin),
               child: Row(

@@ -106,7 +106,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                           ],
                         ),
-                        Gap.raw(theme.gap(GapSize.lg)),
+                        const Gap.lg(),
                         ContentSwitch(
                           value: _tab,
                           child: KeyedSubtree(
@@ -174,7 +174,7 @@ class _Header extends StatelessWidget {
             Button(
               leading: const PhosphorIcon(PhosphorIconsBold.plus),
               onPressed: () => showComposer(context, startWithPhoto: true),
-              child: const ButtonLabel('Add to story'),
+              child: const Text('Add to story'),
             ),
             Button.secondary(
               leading: const PhosphorIcon(PhosphorIconsFill.pencilSimple),
@@ -183,7 +183,7 @@ class _Header extends StatelessWidget {
                 'Edit profile',
                 description: 'Your profile looks great as it is.',
               ),
-              child: const ButtonLabel('Edit profile'),
+              child: const Text('Edit profile'),
             ),
           ]
         : [
@@ -194,7 +194,7 @@ class _Header extends StatelessWidget {
                 session.openChatWith(person);
                 context.leaveTo(Destination.messages);
               },
-              child: const ButtonLabel('Message'),
+              child: const Text('Message'),
             ),
           ];
 
@@ -377,22 +377,22 @@ class _FriendButton extends StatelessWidget {
           context,
           'You and ${person.firstName} are friends',
         ),
-        child: const ButtonLabel('Friends'),
+        child: const Text('Friends'),
       ),
       Friendship.incoming => Button(
         leading: const PhosphorIcon(PhosphorIconsFill.userPlus),
         onPressed: () => session.confirm(person),
-        child: const ButtonLabel('Confirm'),
+        child: const Text('Confirm'),
       ),
       Friendship.requested => Button.secondary(
         leading: const PhosphorIcon(PhosphorIconsFill.userMinus),
         onPressed: () => session.cancelRequest(person),
-        child: const ButtonLabel('Cancel request'),
+        child: const Text('Cancel request'),
       ),
       _ => Button(
         leading: const PhosphorIcon(PhosphorIconsFill.userPlus),
         onPressed: () => session.addFriend(person),
-        child: const ButtonLabel('Add friend'),
+        child: const Text('Add friend'),
       ),
     };
   }
@@ -448,30 +448,28 @@ class _PostsTab extends StatelessWidget {
         children: [side.first, side[1], ...feed],
       );
     }
-    final sideWidth = (MediaQuery.sizeOf(context).width * .4).clamp(
-      300.0,
-      380.0,
-    );
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: gap,
-      children: [
-        SizedBox(
-          width: sideWidth,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: gap,
-            children: side,
+    return LayoutBuilder(
+      builder: (context, constraints) => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: gap,
+        children: [
+          SizedBox(
+            width: (constraints.maxWidth * .4).clamp(300.0, 380.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: gap,
+              children: side,
+            ),
           ),
-        ),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: gap,
-            children: feed,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: gap,
+              children: feed,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

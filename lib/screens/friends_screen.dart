@@ -32,7 +32,7 @@ class FriendsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (theme.isPhone) Gap.raw(theme.gap(GapSize.xs)),
+              if (theme.isPhone) const Gap.xs(),
               const PageTitle(
                 'Friends',
                 subtitle: 'Answer requests and find people you know.',
@@ -224,16 +224,16 @@ class _PersonCard extends StatelessWidget {
         ? Button.secondary(
             leading: icon,
             onPressed: onPrimary,
-            child: ButtonLabel(primaryLabel),
+            child: Text(primaryLabel),
           )
         : Button(
             leading: icon,
             onPressed: onPrimary,
-            child: ButtonLabel(primaryLabel),
+            child: Text(primaryLabel),
           );
     final secondary = Button.secondary(
       onPressed: onSecondary,
-      child: ButtonLabel(secondaryLabel),
+      child: Text(secondaryLabel),
     );
     final name = Text(
       person.name,
