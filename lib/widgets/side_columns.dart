@@ -179,7 +179,8 @@ class ShortcutsColumn extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Text(
-              'Privacy · Terms · Advertising · Cookies · Una Social © 2026',
+              'Privacy · Terms · Advertising · Cookies · '
+              'Una Social © ${DateTime.now().year}',
               style: theme.textTheme.caption,
             ),
           ),

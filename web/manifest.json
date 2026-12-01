@@ -6,7 +6,7 @@
     "background_color": "#F4F5F7",
     "theme_color": "#5852F1",
     "description": "Una Social is a fictional social network: a feed with stories, reactions and comments, plus friends, groups, events, a marketplace and a messenger. It is a demo built entirely with Una kit, a Flutter UI package.",
-    "orientation": "portrait-primary",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

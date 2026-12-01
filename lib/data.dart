@@ -348,50 +348,103 @@ class Event {
   final int interested;
 }
 
+/// The day [days] after today, at [hour] o'clock.
+DateTime _dayAhead(int days, int hour) {
+  final now = DateTime.now();
+  return DateTime(now.year, now.month, now.day + days, hour);
+}
+
+/// Days from today to the coming Saturday, 1 to 7 (on a Saturday, the next
+/// one).
+int get _toSaturday {
+  final weekday = DateTime.now().weekday;
+  return weekday < DateTime.saturday
+      ? DateTime.saturday - weekday
+      : DateTime.saturday + 7 - weekday;
+}
+
+const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const _months = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+/// "Sat, Jul 12 · 18:00".
+String _when(DateTime date) =>
+    '${_weekdays[date.weekday - 1]}, ${_months[date.month - 1]} ${date.day} · '
+    '${date.hour.toString().padLeft(2, '0')}:00';
+
+Event _event({
+  required String id,
+  required String title,
+  required String photo,
+  required DateTime date,
+  required String where,
+  required String host,
+  required int going,
+  required int interested,
+}) => Event(
+  id: id,
+  title: title,
+  photo: photo,
+  month: _months[date.month - 1].toUpperCase(),
+  day: date.day,
+  when: _when(date),
+  where: where,
+  host: host,
+  going: going,
+  interested: interested,
+);
+
+/// The upcoming events, counted from today: the run on the coming Saturday,
+/// the concert a week later, the open studio on the Thursday after and the
+/// festival on the Saturday after that.
 abstract final class Events {
-  static final festival = Event(
+  static final festival = _event(
     id: 'festival',
     title: 'Northern Lights Festival',
     photo: _img('post_festival'),
-    month: 'JUL',
-    day: 12,
-    when: 'Sat, Jul 12 · 18:00',
+    date: _dayAhead(_toSaturday + 21, 18),
     where: 'Parque da Bela Vista, Lisbon',
     host: 'Samir Haddad',
     going: 2400,
     interested: 8100,
   );
-  static final concert = Event(
+  static final concert = _event(
     id: 'concert',
     title: 'Golden Hour Live: The Lanterns',
     photo: _img('event_concert'),
-    month: 'JUN',
-    day: 28,
-    when: 'Sat, Jun 28 · 21:00',
+    date: _dayAhead(_toSaturday + 7, 21),
     where: 'Coliseu dos Recreios, Lisbon',
     host: 'Coliseu Live',
     going: 860,
     interested: 3200,
   );
-  static final run = Event(
+  static final run = _event(
     id: 'run',
     title: 'Riverside 10K — Saturday Group Run',
     photo: _img('event_run'),
-    month: 'JUN',
-    day: 21,
-    when: 'Sat, Jun 21 · 08:00',
+    date: _dayAhead(_toSaturday, 8),
     where: 'Cais do Sodré, Lisbon',
     host: 'Lisbon Run Crew',
     going: 74,
     interested: 210,
   );
-  static final pottery = Event(
+  static final pottery = _event(
     id: 'pottery',
     title: 'Open Studio: Wheel Basics',
     photo: _img('post_pottery'),
-    month: 'JUL',
-    day: 3,
-    when: 'Thu, Jul 3 · 19:00',
+    date: _dayAhead(_toSaturday + 12, 19),
     where: 'Atelier Barro, Lyon',
     host: 'Clay & Kiln',
     going: 18,
@@ -800,7 +853,9 @@ abstract final class Notices {
       id: 'n5',
       kind: NoticeKind.event,
       photo: _img('event_run'),
-      text: 'Riverside 10K is this Saturday. 74 friends and neighbours are going.',
+      text:
+          'Riverside 10K is ${_toSaturday == 7 ? 'next' : 'this'} Saturday. '
+          '74 friends and neighbours are going.',
       age: '5h',
       target: 'events',
       earlier: true,
