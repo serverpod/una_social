@@ -36,9 +36,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         final post = session.postById(id);
         if (post != null) {
           context.pushPage<void>(
-            (context) => Scaffold(
-              appBar: AppBar(title: Text('${post.author.firstName}\'s post')),
-              body: PageContainer(
+            (context) => UnaScaffold(
+              appBar: UnaAppBar(
+                title: Text('${post.author.firstName}\'s post'),
+              ),
+              body: UnaPageContainer(
                 scrollable: true,
                 maxWidth: 680,
                 child: PostCard(post),
@@ -53,9 +55,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final session = context.social;
-    return PageContainer(
+    return UnaPageContainer(
       scrollable: true,
       maxWidth: 720,
       child: ListenableBuilder(
@@ -75,7 +77,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               PageTitle(
                 'Notifications',
                 actions: [
-                  Button.ghost(
+                  UnaButton.ghost(
                     onPressed: session.unreadNotices == 0
                         ? null
                         : session.markAllRead,
@@ -86,18 +88,18 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               ),
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: SegmentedControl<bool>(
+                child: UnaSegmentedControl<bool>(
                   value: _unreadOnly,
                   onChanged: (value) => setState(() => _unreadOnly = value),
                   segments: const [
-                    Segment(value: false, label: Text('All')),
-                    Segment(value: true, label: Text('Unread')),
+                    UnaSegment(value: false, label: Text('All')),
+                    UnaSegment(value: true, label: Text('Unread')),
                   ],
                 ),
               ),
               if (notices.isEmpty)
-                const Card(
-                  child: Empty(
+                const UnaCard(
+                  child: UnaEmpty(
                     icon: PhosphorIcon(PhosphorIconsRegular.bellSimple),
                     title: Text('You are all caught up'),
                     description: Text('New notifications will show up here.'),
@@ -129,7 +131,7 @@ class _Group extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -143,8 +145,8 @@ class _Group extends StatelessWidget {
             ),
           ),
         ),
-        Card(
-          style: const CardTheme(padding: EdgeInsets.all(6)),
+        UnaCard(
+          style: const UnaCardTheme(padding: EdgeInsets.all(6)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
@@ -167,7 +169,7 @@ class _NoticeRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final unread = !context.social.isRead(notice);
     final size = theme.isPhone ? 52.0 : 56.0;
@@ -176,7 +178,7 @@ class _NoticeRow extends StatelessWidget {
         : ClipOval(
             child: SizedBox.square(
               dimension: size,
-              child: RevealImage.asset(notice.photo!, fit: BoxFit.cover),
+              child: UnaRevealImage.asset(notice.photo!, fit: BoxFit.cover),
             ),
           );
     return Pressable(

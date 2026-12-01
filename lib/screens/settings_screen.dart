@@ -23,9 +23,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Settings & privacy')),
-      body: PageContainer(
+    return UnaScaffold(
+      appBar: UnaAppBar(title: const Text('Settings & privacy')),
+      body: UnaPageContainer(
         scrollable: true,
         maxWidth: 680,
         child: SignalBuilder(
@@ -38,45 +38,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: [
-                ListSection(
+                UnaListSection(
                   header: const Text('Appearance'),
                   children: [
-                    ListTile(
+                    UnaListTile(
                       title: const Text('Theme'),
-                      trailing: SegmentedControl<ThemeMode>(
+                      trailing: UnaSegmentedControl<UnaThemeMode>(
                         value: mode.value,
                         onChanged: (value) => mode.value = value,
                         segments: const [
-                          Segment(value: ThemeMode.light, label: Text('Light')),
-                          Segment(value: ThemeMode.dark, label: Text('Dark')),
+                          UnaSegment(
+                            value: UnaThemeMode.light,
+                            label: Text('Light'),
+                          ),
+                          UnaSegment(
+                            value: UnaThemeMode.dark,
+                            label: Text('Dark'),
+                          ),
                         ],
                       ),
                     ),
-                    ListTile(
+                    UnaListTile(
                       title: const Text('Liquid Glass'),
                       subtitle: const Text('Automatic on iPhone, iPad and Mac'),
-                      trailing: SegmentedControl<LiquidGlassMode>(
+                      trailing: UnaSegmentedControl<LiquidGlassMode>(
                         value: glass.value,
                         onChanged: (value) => glass.value = value,
                         segments: const [
-                          Segment(
+                          UnaSegment(
                             value: LiquidGlassMode.auto,
                             label: Text('Auto'),
                           ),
-                          Segment(
+                          UnaSegment(
                             value: LiquidGlassMode.always,
                             label: Text('On'),
                           ),
-                          Segment(
+                          UnaSegment(
                             value: LiquidGlassMode.never,
                             label: Text('Off'),
                           ),
                         ],
                       ),
                     ),
-                    ListTile(
+                    UnaListTile(
                       title: const Text('Text size'),
-                      subtitle: Slider(
+                      subtitle: UnaSlider(
                         value: scale.value,
                         min: .85,
                         max: 1.3,
@@ -86,15 +92,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                   ],
                 ),
-                ListSection(
+                UnaListSection(
                   header: const Text('Notifications'),
                   children: [
-                    SwitchListTile(
+                    UnaSwitchListTile(
                       title: const Text('Push notifications'),
                       value: _push,
                       onChanged: (value) => setState(() => _push = value),
                     ),
-                    SwitchListTile(
+                    UnaSwitchListTile(
                       title: const Text('Email digest'),
                       subtitle: const Text(
                         'A weekly summary of what you missed',
@@ -102,35 +108,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       value: _email,
                       onChanged: (value) => setState(() => _email = value),
                     ),
-                    SwitchListTile(
+                    UnaSwitchListTile(
                       title: const Text('Birthdays'),
                       value: _birthdays,
                       onChanged: (value) => setState(() => _birthdays = value),
                     ),
                   ],
                 ),
-                ListSection(
+                UnaListSection(
                   header: const Text('Privacy'),
                   footer: const Text(
                     'Who can see your future posts. Posts you have shared keep their audience.',
                   ),
                   children: [
-                    ListTile(
+                    UnaListTile(
                       title: const Text('Default audience'),
-                      trailing: Select<_Audience>(
+                      trailing: UnaSelect<_Audience>(
                         value: _audience,
                         onChanged: (value) =>
                             setState(() => _audience = value!),
                         options: const [
-                          SelectOption(
+                          UnaSelectOption(
                             value: _Audience.everyone,
                             child: Text('Everyone'),
                           ),
-                          SelectOption(
+                          UnaSelectOption(
                             value: _Audience.friends,
                             child: Text('Friends'),
                           ),
-                          SelectOption(
+                          UnaSelectOption(
                             value: _Audience.onlyMe,
                             child: Text('Only me'),
                           ),
@@ -143,7 +149,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             }),
                       ),
                     ),
-                    SwitchListTile(
+                    UnaSwitchListTile(
                       title: const Text('Show when you are active'),
                       value: _activeStatus,
                       onChanged: (value) =>

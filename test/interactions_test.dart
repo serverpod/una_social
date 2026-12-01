@@ -84,14 +84,14 @@ void main() {
     await settle(tester, frames: 20);
     await tester.enterText(
       find.descendant(
-        of: find.byType(Dialog),
+        of: find.byType(UnaDialog),
         matching: find.byType(EditableText),
       ),
       'Hello from the test',
     );
     await settle(tester);
     await tester.tap(
-      find.descendant(of: find.byType(Dialog), matching: find.text('Post')),
+      find.descendant(of: find.byType(UnaDialog), matching: find.text('Post')),
     );
     await settle(tester, frames: 30);
     expect(sessionOf(tester).feed.first.text, 'Hello from the test');
@@ -169,11 +169,11 @@ void main() {
 
   testWidgets('a phone has the bottom bar and its own app bar', (tester) async {
     await pumpApp(tester, size: phoneSize);
-    expect(find.byType(BottomNavigationBar), findsOneWidget);
+    expect(find.byType(UnaBottomNavigationBar), findsOneWidget);
     expect(find.bySemanticsLabel('Search'), findsWidgets);
     await tester.tap(
       find.descendant(
-        of: find.byType(BottomNavigationBar),
+        of: find.byType(UnaBottomNavigationBar),
         matching: find.byIcon(PhosphorIconsRegular.usersThree),
       ),
     );

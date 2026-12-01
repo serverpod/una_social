@@ -56,14 +56,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final person = widget.person;
-    return Scaffold(
-      appBar: AppBar(
-        surfaceBehavior: AppBarSurfaceBehavior.whenScrolled,
+    return UnaScaffold(
+      appBar: UnaAppBar(
+        surfaceBehavior: UnaAppBarSurfaceBehavior.whenScrolled,
         title: Text(person.name),
         actions: [
-          IconButton(
+          UnaIconButton(
             icon: const PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
             semanticLabel: 'Search ${person.firstName}\'s posts',
             onPressed: () => showSocialToast(
@@ -89,18 +89,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        TabBar<_ProfileTab>(
+                        UnaTabBar<_ProfileTab>(
                           value: _tab,
                           onChanged: (tab) => setState(() => _tab = tab),
                           scrollable: theme.isPhone,
                           tabs: const [
-                            Tab(value: _ProfileTab.posts, child: Text('Posts')),
-                            Tab(value: _ProfileTab.about, child: Text('About')),
-                            Tab(
+                            UnaTab(
+                              value: _ProfileTab.posts,
+                              child: Text('Posts'),
+                            ),
+                            UnaTab(
+                              value: _ProfileTab.about,
+                              child: Text('About'),
+                            ),
+                            UnaTab(
                               value: _ProfileTab.friends,
                               child: Text('Friends'),
                             ),
-                            Tab(
+                            UnaTab(
                               value: _ProfileTab.photos,
                               child: Text('Photos'),
                             ),
@@ -154,7 +160,7 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final phone = theme.isPhone;
     final session = context.social;
@@ -163,7 +169,7 @@ class _Header extends StatelessWidget {
     final portrait = phone ? 128.0 : 168.0;
     final friends = session.friends;
 
-    final cover = RevealImage.asset(
+    final cover = UnaRevealImage.asset(
       isMe ? 'assets/images/cover_profile.jpg' : _coverFor(person),
       fit: BoxFit.cover,
       semanticLabel: '${person.firstName}\'s cover photo',
@@ -171,12 +177,12 @@ class _Header extends StatelessWidget {
 
     final actions = isMe
         ? [
-            Button(
+            UnaButton(
               leading: const PhosphorIcon(PhosphorIconsBold.plus),
               onPressed: () => showComposer(context, startWithPhoto: true),
               child: const Text('Add to story'),
             ),
-            Button.secondary(
+            UnaButton.secondary(
               leading: const PhosphorIcon(PhosphorIconsFill.pencilSimple),
               onPressed: () => showSocialToast(
                 context,
@@ -188,7 +194,7 @@ class _Header extends StatelessWidget {
           ]
         : [
             _FriendButton(person),
-            Button.secondary(
+            UnaButton.secondary(
               leading: const PhosphorIcon(PhosphorIconsFill.messengerLogo),
               onPressed: () {
                 session.openChatWith(person);
@@ -219,7 +225,7 @@ class _Header extends StatelessWidget {
           style: theme.textTheme.muted.copyWith(fontWeight: FontWeight.w600),
         ),
         const Gap.sm(),
-        AvatarGroup(
+        UnaAvatarGroup(
           size: 32,
           children: [
             for (final friend in friends.take(7))
@@ -248,10 +254,10 @@ class _Header extends StatelessWidget {
           PositionedDirectional(
             end: 24,
             bottom: 16,
-            child: Glass(
-              level: GlassLevel.strong,
+            child: UnaGlass(
+              level: UnaGlassLevel.strong,
               borderRadius: theme.radii.full,
-              child: Button.ghost(
+              child: UnaButton.ghost(
                 leading: const PhosphorIcon(PhosphorIconsFill.camera),
                 onPressed: () => openPhotos(context, [
                   isMe ? 'assets/images/cover_profile.jpg' : _coverFor(person),
@@ -349,7 +355,7 @@ class _Portrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
@@ -371,7 +377,7 @@ class _FriendButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final session = context.social;
     return switch (session.friendshipWith(person)) {
-      Friendship.friends => Button.secondary(
+      Friendship.friends => UnaButton.secondary(
         leading: const PhosphorIcon(PhosphorIconsFill.userCheck),
         onPressed: () => showSocialToast(
           context,
@@ -379,17 +385,17 @@ class _FriendButton extends StatelessWidget {
         ),
         child: const Text('Friends'),
       ),
-      Friendship.incoming => Button(
+      Friendship.incoming => UnaButton(
         leading: const PhosphorIcon(PhosphorIconsFill.userPlus),
         onPressed: () => session.confirm(person),
         child: const Text('Confirm'),
       ),
-      Friendship.requested => Button.secondary(
+      Friendship.requested => UnaButton.secondary(
         leading: const PhosphorIcon(PhosphorIconsFill.userMinus),
         onPressed: () => session.cancelRequest(person),
         child: const Text('Cancel request'),
       ),
-      _ => Button(
+      _ => UnaButton(
         leading: const PhosphorIcon(PhosphorIconsFill.userPlus),
         onPressed: () => session.addFriend(person),
         child: const Text('Add friend'),
@@ -413,7 +419,7 @@ class _PostsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final posts = context.social.postsBy(person);
     final side = [
       _IntroCard(person: person),
@@ -427,8 +433,8 @@ class _PostsTab extends StatelessWidget {
     final feed = [
       if (isMe) const ComposerCard(),
       if (posts.isEmpty)
-        Card(
-          child: Empty(
+        UnaCard(
+          child: UnaEmpty(
             icon: const PhosphorIcon(PhosphorIconsRegular.notePencil),
             title: const Text('No posts yet'),
             description: Text(
@@ -481,7 +487,7 @@ class _IntroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     Widget row(IconData icon, String text) => Row(
       children: [
@@ -498,7 +504,7 @@ class _IntroCard extends StatelessWidget {
         ),
       ],
     );
-    return Card(
+    return UnaCard(
       title: const Text('Intro'),
       child: UnaColumn(
         gap: GapSize.md,
@@ -535,12 +541,12 @@ class _PhotoGridCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
+    final theme = UnaTheme.of(context);
+    return UnaCard(
       title: const Text('Photos'),
       action: onSeeAll == null
           ? null
-          : Button.link(onPressed: onSeeAll, child: const Text('See all')),
+          : UnaButton.link(onPressed: onSeeAll, child: const Text('See all')),
       child: ClipRRect(
         borderRadius: theme.radii.lg,
         child: GridView.count(
@@ -554,7 +560,7 @@ class _PhotoGridCard extends StatelessWidget {
               Pressable(
                 onPressed: () => openPhotos(context, photos, initial: index),
                 semanticLabel: 'Photo ${index + 1}',
-                builder: (context, states) => RevealImage.asset(
+                builder: (context, states) => UnaRevealImage.asset(
                   photo,
                   fit: BoxFit.cover,
                   excludeFromSemantics: true,
@@ -574,12 +580,12 @@ class _FriendsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final friends = context.social.friends.take(6).toList();
-    return Card(
+    return UnaCard(
       title: const Text('Friends'),
       description: Text('${context.social.friends.length * 53 + 12} friends'),
-      action: Button.link(onPressed: onSeeAll, child: const Text('See all')),
+      action: UnaButton.link(onPressed: onSeeAll, child: const Text('See all')),
       child: GridView.count(
         crossAxisCount: 3,
         shrinkWrap: true,
@@ -624,25 +630,25 @@ class _AboutCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListSection(
+    return UnaListSection(
       header: const Text('About'),
       children: [
-        ListTile(
+        UnaListTile(
           leading: const PhosphorIcon(PhosphorIconsRegular.briefcase),
           title: Text(person.work),
           subtitle: const Text('Work'),
         ),
-        ListTile(
+        UnaListTile(
           leading: const PhosphorIcon(PhosphorIconsRegular.house),
           title: Text(person.city),
           subtitle: const Text('Current city'),
         ),
-        const ListTile(
+        const UnaListTile(
           leading: PhosphorIcon(PhosphorIconsRegular.graduationCap),
           title: Text('Universidade de Lisboa'),
           subtitle: Text('Studied design'),
         ),
-        const ListTile(
+        const UnaListTile(
           leading: PhosphorIcon(PhosphorIconsRegular.translate),
           title: Text('English, Portuguese, Spanish'),
           subtitle: Text('Languages'),
@@ -657,13 +663,13 @@ class _FriendsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final friends = context.social.friends;
-    return ListSection(
+    return UnaListSection(
       header: Text('${friends.length} friends'),
       children: [
         for (final friend in friends)
-          ListTile(
+          UnaListTile(
             leading: PersonAvatar(friend, showOnline: true),
             title: Text(friend.name),
             subtitle: Text(friend.city),

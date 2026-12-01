@@ -36,7 +36,7 @@ every other platform gets, and switch to dark mode.
 ## The look
 
 The package's default style (Fluid) on its own colours:
-`ColorScheme.fromSeed` with an electric indigo (`#5046E5`) and slate
+`UnaColorScheme.fromSeed` with an electric indigo (`#5046E5`) and slate
 greys, set in Plus Jakarta Sans. The logo is drawn in code
 (`lib/widgets/logo.dart`) and the web icons are rendered from it
 (`UPDATE_APP_ICONS=1 flutter test test/app_icons_test.dart`).

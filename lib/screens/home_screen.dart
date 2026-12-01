@@ -70,13 +70,13 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final feed = _Feed(loading: _loading);
-    return RefreshIndicator(
+    return UnaRefreshIndicator(
       onRefresh: _refresh,
       child: FormFactorBuilder(
-        mobile: (context) => PageContainer(
+        mobile: (context) => UnaPageContainer(
           scrollable: true,
           padding: EdgeInsets.symmetric(
-            vertical: Theme.of(context).gap(GapSize.md),
+            vertical: UnaTheme.of(context).gap(GapSize.md),
           ),
           child: feed,
         ),
@@ -97,7 +97,7 @@ class _DesktopColumns extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final gap = theme.gap(GapSize.xl);
     final page = (theme.layoutTheme.pagePadding ?? const EdgeInsets.all(24))
         .resolve(Directionality.of(context));
@@ -176,7 +176,7 @@ class _Feed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final phone = theme.isPhone;
     final inset = EdgeInsets.symmetric(horizontal: phone ? theme.margin : 0);
     return ListenableBuilder(
@@ -201,8 +201,8 @@ class _Feed extends StatelessWidget {
             else if (posts.isEmpty)
               Padding(
                 padding: inset,
-                child: Card(
-                  child: Empty(
+                child: UnaCard(
+                  child: UnaEmpty(
                     icon: const PhosphorIcon(PhosphorIconsRegular.sparkle),
                     title: const Text('You are all caught up'),
                     description: const Text(
@@ -256,15 +256,15 @@ class PostSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
+    final theme = UnaTheme.of(context);
+    return UnaCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           Row(
             children: [
-              Skeleton(
+              UnaSkeleton(
                 width: theme.avatarMd,
                 height: theme.avatarMd,
                 borderRadius: theme.radii.full,
@@ -273,19 +273,19 @@ class PostSkeleton extends StatelessWidget {
               const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Skeleton(width: 140, height: 12),
+                  UnaSkeleton(width: 140, height: 12),
                   Gap.xs(),
-                  Skeleton(width: 80, height: 10),
+                  UnaSkeleton(width: 80, height: 10),
                 ],
               ),
             ],
           ),
           const Gap.md(),
-          const Skeleton(width: double.infinity, height: 12),
+          const UnaSkeleton(width: double.infinity, height: 12),
           const Gap.xs(),
-          const Skeleton(width: 220, height: 12),
+          const UnaSkeleton(width: 220, height: 12),
           const Gap.md(),
-          Skeleton(
+          UnaSkeleton(
             width: double.infinity,
             height: 220,
             borderRadius: theme.radii.lg,

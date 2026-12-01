@@ -41,7 +41,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final query = _controller.text.trim();
     final people = query.isEmpty
         ? const <Person>[]
@@ -60,9 +60,9 @@ class _SearchScreenState extends State<SearchScreen> {
         groups.isEmpty &&
         listings.isEmpty;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: SearchField(
+    return UnaScaffold(
+      appBar: UnaAppBar(
+        title: UnaSearchField(
           controller: _controller,
           autofocus: true,
           placeholder: const Text('Search Una Social'),
@@ -71,7 +71,7 @@ class _SearchScreenState extends State<SearchScreen> {
         ),
         actions: const [],
       ),
-      body: PageContainer(
+      body: UnaPageContainer(
         scrollable: true,
         maxWidth: 680,
         child: UnaColumn(
@@ -80,9 +80,9 @@ class _SearchScreenState extends State<SearchScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (query.isEmpty)
-              ListSection(
+              UnaListSection(
                 header: const Text('Recent'),
-                headerTrailing: Button.link(
+                headerTrailing: UnaButton.link(
                   onPressed: _recent.isEmpty
                       ? null
                       : () => setState(_recent.clear),
@@ -90,15 +90,15 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
                 children: [
                   if (_recent.isEmpty)
-                    const ListTile(title: Text('No recent searches')),
+                    const UnaListTile(title: Text('No recent searches')),
                   for (final term in _recent)
-                    ListTile(
+                    UnaListTile(
                       leading: const PhosphorIcon(
                         PhosphorIconsRegular.clockCounterClockwise,
                       ),
                       title: Text(term),
-                      trailing: IconButton.ghost(
-                        size: ButtonSize.sm,
+                      trailing: UnaIconButton.ghost(
+                        size: UnaButtonSize.sm,
                         icon: const PhosphorIcon(PhosphorIconsRegular.x),
                         semanticLabel: 'Remove $term',
                         onPressed: () => setState(() => _recent.remove(term)),
@@ -108,8 +108,8 @@ class _SearchScreenState extends State<SearchScreen> {
                 ],
               ),
             if (nothing)
-              Card(
-                child: Empty(
+              UnaCard(
+                child: UnaEmpty(
                   icon: const PhosphorIcon(
                     PhosphorIconsRegular.magnifyingGlass,
                   ),
@@ -120,11 +120,11 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
               ),
             if (people.isNotEmpty)
-              ListSection(
+              UnaListSection(
                 header: const Text('People'),
                 children: [
                   for (final person in people)
-                    ListTile(
+                    UnaListTile(
                       leading: PersonAvatar(person, showOnline: true),
                       title: Text(person.name),
                       subtitle: Text(
@@ -136,11 +136,11 @@ class _SearchScreenState extends State<SearchScreen> {
                 ],
               ),
             if (groups.isNotEmpty)
-              ListSection(
+              UnaListSection(
                 header: const Text('Groups'),
                 children: [
                   for (final group in groups)
-                    ListTile(
+                    UnaListTile(
                       leading: SizedBox.square(
                         dimension: 40,
                         child: Photo(group.cover, borderRadius: theme.radii.md),
@@ -153,11 +153,11 @@ class _SearchScreenState extends State<SearchScreen> {
                 ],
               ),
             if (listings.isNotEmpty)
-              ListSection(
+              UnaListSection(
                 header: const Text('Marketplace'),
                 children: [
                   for (final listing in listings)
-                    ListTile(
+                    UnaListTile(
                       leading: SizedBox.square(
                         dimension: 40,
                         child: Photo(

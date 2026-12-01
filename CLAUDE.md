@@ -21,7 +21,7 @@ up the same way.
 ## The app
 
 - `main.dart` builds the themes once per (brightness, Liquid Glass) pair:
-  the default style on `ColorScheme.fromSeed(brandSeed, neutral:
+  the default style on `UnaColorScheme.fromSeed(brandSeed, neutral:
   brandNeutral)`, text in Plus Jakarta Sans through a static
   `GoogleFonts` tear-off (never `getFont`). On the web it disables the
   browser's own context menu.
@@ -32,7 +32,7 @@ up the same way.
   screen shows (reactions, comments, posts, friendships, groups, RSVPs,
   saved things, notifications, chats and their replies). `context.social`
   reaches it.
-- `shell.dart` is a `NavigationScaffold`: the top bar from 1024 wide
+- `shell.dart` is a `UnaNavigationScaffold`: the top bar from 1024 wide
   (`SocialShell.topBarFrom`), otherwise the phone's app bar and the
   floating bottom bar — a tablet held upright gets the bottom bar too.
   Profiles, groups, listings, search, settings, saved, memories, photos,
@@ -48,13 +48,13 @@ up the same way.
   bare `TextStyle(fontWeight:)` for a whole text — inside a `TextSpan` of a
   styled `Text` is fine.
 - Nothing is a dead end: a control with nowhere to go answers with a toast.
-- **Photographs are `RevealImage`s** (`Photo` is one): a placeholder,
+- **Photographs are `UnaRevealImage`s** (`Photo` is one): a placeholder,
   then the exposure reveal. What the app can see coming is precached
   (`precachePhotos`) so it is simply there: the feed's photos and the
   stories while Home's skeletons show, the next two stories in the
   viewer, every page of the photo viewer. The viewer itself keeps
   `Image.asset`: its first photo was just on screen as a thumbnail. The
-  faces in an `AvatarGroup` stay plain images.
+  faces in a `UnaAvatarGroup` stay plain images.
 
 ## Tests
 

@@ -16,9 +16,9 @@ class FriendsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final session = context.social;
-    return PageContainer(
+    return UnaPageContainer(
       scrollable: true,
       maxWidth: 1180,
       child: ListenableBuilder(
@@ -40,7 +40,7 @@ class FriendsScreen extends StatelessWidget {
               _Section(
                 title: 'Friend requests',
                 count: requests.length,
-                empty: const Empty(
+                empty: const UnaEmpty(
                   icon: PhosphorIcon(PhosphorIconsRegular.userCheck),
                   title: Text('No new requests'),
                   description: Text(
@@ -56,7 +56,7 @@ class FriendsScreen extends StatelessWidget {
                     showSocialToast(
                       context,
                       'You and ${person.firstName} are now friends',
-                      variant: ToastVariant.success,
+                      variant: UnaToastVariant.success,
                     );
                   },
                   secondaryLabel: 'Delete',
@@ -75,7 +75,7 @@ class FriendsScreen extends StatelessWidget {
               _Section(
                 title: 'People you may know',
                 people: suggestions,
-                empty: const Empty(
+                empty: const UnaEmpty(
                   icon: PhosphorIcon(PhosphorIconsRegular.usersThree),
                   title: Text('That is everyone for now'),
                   description: Text('Check back later for new suggestions.'),
@@ -134,7 +134,7 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -143,14 +143,14 @@ class _Section extends StatelessWidget {
           title,
           action: count == null || count == 0
               ? null
-              : Badge(child: Text('$count new')),
+              : UnaBadge(child: Text('$count new')),
         ),
         const Gap.md(),
         if (people.isEmpty)
-          Card(child: empty)
+          UnaCard(child: empty)
         else if (theme.isPhone)
-          Card(
-            style: CardTheme(padding: EdgeInsets.all(theme.gap(GapSize.md))),
+          UnaCard(
+            style: UnaCardTheme(padding: EdgeInsets.all(theme.gap(GapSize.md))),
             child: UnaColumn(
               gap: GapSize.lg,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -213,7 +213,7 @@ class _PersonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     // A phone's row has half its width for each answer: the label, not
     // an icon, says what the button does.
@@ -221,17 +221,17 @@ class _PersonCard extends StatelessWidget {
         ? null
         : PhosphorIcon(primaryIcon!);
     final primary = primaryTonal
-        ? Button.secondary(
+        ? UnaButton.secondary(
             leading: icon,
             onPressed: onPrimary,
             child: Text(primaryLabel),
           )
-        : Button(
+        : UnaButton(
             leading: icon,
             onPressed: onPrimary,
             child: Text(primaryLabel),
           );
-    final secondary = Button.secondary(
+    final secondary = UnaButton.secondary(
       onPressed: onSecondary,
       child: Text(secondaryLabel),
     );
@@ -243,7 +243,7 @@ class _PersonCard extends StatelessWidget {
     );
     final mutual = Row(
       children: [
-        AvatarGroup(
+        UnaAvatarGroup(
           size: 18,
           children: [
             for (final friend in People.friends.take(2))
@@ -294,8 +294,8 @@ class _PersonCard extends StatelessWidget {
       );
     }
 
-    return Card(
-      style: const CardTheme(padding: EdgeInsets.zero),
+    return UnaCard(
+      style: const UnaCardTheme(padding: EdgeInsets.zero),
       onTap: () => openProfile(context, person),
       semanticLabel: person.name,
       child: Column(
@@ -343,7 +343,7 @@ class _AllFriendsState extends State<_AllFriends> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final shown = widget.friends
         .where(
           (person) => person.name.toLowerCase().contains(_query.toLowerCase()),
@@ -360,7 +360,7 @@ class _AllFriendsState extends State<_AllFriends> {
               ? null
               : SizedBox(
                   width: 240,
-                  child: SearchField(
+                  child: UnaSearchField(
                     placeholder: const Text('Search friends'),
                     onChanged: (value) => setState(() => _query = value),
                   ),
@@ -368,25 +368,25 @@ class _AllFriendsState extends State<_AllFriends> {
         ),
         if (theme.isPhone) ...[
           const Gap.md(),
-          SearchField(
+          UnaSearchField(
             placeholder: const Text('Search friends'),
             onChanged: (value) => setState(() => _query = value),
           ),
         ],
         const Gap.md(),
         if (shown.isEmpty)
-          Card(
-            child: Empty(
+          UnaCard(
+            child: UnaEmpty(
               icon: const PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
               title: const Text('No friends match'),
               description: Text('Nobody called "$_query" yet.'),
             ),
           )
         else
-          ListSection(
+          UnaListSection(
             children: [
               for (final person in shown)
-                ListTile(
+                UnaListTile(
                   leading: PersonAvatar(person, showOnline: true),
                   title: Text(person.name),
                   subtitle: Text(

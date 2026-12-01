@@ -20,9 +20,9 @@ class _EventsScreenState extends State<EventsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final session = context.social;
-    return PageContainer(
+    return UnaPageContainer(
       scrollable: true,
       maxWidth: 1180,
       child: ListenableBuilder(
@@ -45,17 +45,17 @@ class _EventsScreenState extends State<EventsScreen> {
               const PageTitle('Events', subtitle: 'Lisbon and nearby'),
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: SegmentedControl<_EventFilter>(
+                child: UnaSegmentedControl<_EventFilter>(
                   value: _filter,
                   expands: theme.isPhone,
                   onChanged: (value) => setState(() => _filter = value),
                   segments: const [
-                    Segment(
+                    UnaSegment(
                       value: _EventFilter.upcoming,
                       label: Text('Upcoming'),
                     ),
-                    Segment(value: _EventFilter.going, label: Text('Going')),
-                    Segment(
+                    UnaSegment(value: _EventFilter.going, label: Text('Going')),
+                    UnaSegment(
                       value: _EventFilter.interested,
                       label: Text('Interested'),
                     ),
@@ -63,8 +63,8 @@ class _EventsScreenState extends State<EventsScreen> {
                 ),
               ),
               if (events.isEmpty)
-                Card(
-                  child: Empty(
+                UnaCard(
+                  child: UnaEmpty(
                     icon: const PhosphorIcon(
                       PhosphorIconsRegular.calendarBlank,
                     ),
@@ -77,7 +77,7 @@ class _EventsScreenState extends State<EventsScreen> {
                       'Find something on the Upcoming tab and tap Going or Interested.',
                     ),
                     actions: [
-                      Button.outline(
+                      UnaButton.outline(
                         onPressed: () =>
                             setState(() => _filter = _EventFilter.upcoming),
                         child: const Text('See upcoming events'),
@@ -126,13 +126,13 @@ class EventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final session = context.social;
     final rsvp = session.rsvpOf(event);
     final going = event.going + (rsvp == Rsvp.going ? 1 : 0);
-    return Card(
-      style: const CardTheme(padding: EdgeInsets.zero),
+    return UnaCard(
+      style: const UnaCardTheme(padding: EdgeInsets.zero),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
@@ -186,7 +186,7 @@ class EventCard extends StatelessWidget {
                 const Gap.md(),
                 Row(
                   children: [
-                    AvatarGroup(
+                    UnaAvatarGroup(
                       size: 24,
                       children: [
                         for (final person in People.friends.take(3))
@@ -213,7 +213,7 @@ class EventCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: rsvp == Rsvp.going
-                          ? Button(
+                          ? UnaButton(
                               leading: const PhosphorIcon(
                                 PhosphorIconsBold.check,
                               ),
@@ -221,7 +221,7 @@ class EventCard extends StatelessWidget {
                                   session.setRsvp(event, Rsvp.none),
                               child: const Text('Going'),
                             )
-                          : Button.secondary(
+                          : UnaButton.secondary(
                               leading: const PhosphorIcon(
                                 PhosphorIconsRegular.checkCircle,
                               ),
@@ -232,14 +232,14 @@ class EventCard extends StatelessWidget {
                                   'See you there!',
                                   description:
                                       '${event.title} is in your calendar.',
-                                  variant: ToastVariant.success,
+                                  variant: UnaToastVariant.success,
                                 );
                               },
                               child: const Text('Going'),
                             ),
                     ),
                     Expanded(
-                      child: Button.secondary(
+                      child: UnaButton.secondary(
                         leading: PhosphorIcon(
                           rsvp == Rsvp.interested
                               ? PhosphorIconsFill.star

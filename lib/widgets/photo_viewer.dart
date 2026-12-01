@@ -51,7 +51,7 @@ class _PhotoViewerState extends State<PhotoViewer> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final post = widget.post;
     const white = Color(0xFFFFFFFF);
     final onDark = theme.textTheme.small.copyWith(color: white);
@@ -68,7 +68,7 @@ class _PhotoViewerState extends State<PhotoViewer> {
           child: Stack(
             children: [
               Positioned.fill(
-                child: Carousel(
+                child: UnaCarousel(
                   initialPage: widget.initial,
                   onPageChanged: (page) => setState(() => _page = page),
                   showArrows: widget.photos.length > 1,
@@ -86,15 +86,15 @@ class _PhotoViewerState extends State<PhotoViewer> {
                 end: 12,
                 child: Row(
                   children: [
-                    IconButton.glass(
+                    UnaIconButton.glass(
                       icon: const PhosphorIcon(PhosphorIconsBold.x),
                       semanticLabel: 'Close',
                       onPressed: () => Navigator.of(context).maybePop(),
                     ),
                     const Spacer(),
                     if (widget.photos.length > 1)
-                      Glass(
-                        level: GlassLevel.strong,
+                      UnaGlass(
+                        level: UnaGlassLevel.strong,
                         borderRadius: theme.radii.full,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 12,
@@ -183,7 +183,7 @@ class _GlassReact extends StatelessWidget {
   Widget build(BuildContext context) {
     final mine = context.social.reactionOf(post);
     final loved = mine == Reaction.love;
-    return IconButton.glass(
+    return UnaIconButton.glass(
       icon: PopIn(
         visible: true,
         key: ValueKey(loved),

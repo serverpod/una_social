@@ -21,7 +21,7 @@ import 'package:una_social/widgets/pieces.dart';
 
 /// Una Social's chrome around the screen of the selected [Destination].
 ///
-/// A [NavigationScaffold], so it follows the theme's form factor:
+/// A [UnaNavigationScaffold], so it follows the theme's form factor:
 ///
 /// * **Desktop** — one app bar: the logo and a search pill, the five
 ///   destinations in the middle, then Messages, Notifications and your
@@ -42,20 +42,20 @@ class SocialShell extends StatelessWidget {
   ///
   /// The bar's own cap is the theme's page width (1280), so on a wide window
   /// the logo and the account button sat inside the shortcuts and contacts
-  /// columns. `AppBarTheme.maxWidth` caps the bar outside its padding, which
-  /// is the page margin Home keeps too, hence the addition. Derived once per
-  /// ambient theme: `ThemeData.copyWith` re-runs the factory, and a new theme
-  /// per build would be a theme change on every rebuild.
-  static ThemeData _barTheme(ThemeData theme) =>
+  /// columns. `UnaAppBarTheme.maxWidth` caps the bar outside its padding,
+  /// which is the page margin Home keeps too, hence the addition. Derived
+  /// once per ambient theme: `UnaThemeData.copyWith` re-runs the factory, and
+  /// a new theme per build would be a theme change on every rebuild.
+  static UnaThemeData _barTheme(UnaThemeData theme) =>
       _barThemes[theme] ??= theme.copyWith(
-        appBarTheme: AppBarTheme(
+        appBarTheme: UnaAppBarTheme(
           maxWidth:
               HomeScreen.desktopMaxWidth +
               (theme.appBarTheme.padding?.horizontal ?? 0),
         ),
       );
 
-  static final _barThemes = Expando<ThemeData>();
+  static final _barThemes = Expando<UnaThemeData>();
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +66,7 @@ class SocialShell extends StatelessWidget {
         return ListenableBuilder(
           listenable: session,
           builder: (context, _) {
-            final theme = Theme.of(context);
+            final theme = UnaTheme.of(context);
             final portrait = (theme.navigationBarTheme.iconSize ?? 24) + 4;
             // A desktop's top bar holds the five destinations beside the
             // logo, the search pill and the account buttons from about a
@@ -74,22 +74,22 @@ class SocialShell extends StatelessWidget {
             // small window — the destinations go to the floating bottom
             // bar and the bar is the phone's.
             return LayoutBuilder(
-              builder: (context, constraints) => Theme(
+              builder: (context, constraints) => UnaTheme(
                 data: _barTheme(theme),
-                child: NavigationScaffold(
+                child: UnaNavigationScaffold(
                   layout: constraints.maxWidth >= SocialShell.topBarFrom
-                      ? NavigationLayout.auto
-                      : NavigationLayout.bottomBar,
+                      ? UnaNavigationLayout.auto
+                      : UnaNavigationLayout.bottomBar,
                   selectedIndex: destination.index,
                   onDestinationSelected: (index) =>
                       context.goTo(Destination.values[index]),
                   destinations: [
-                    const NavigationDestination(
+                    const UnaNavigationDestination(
                       icon: PhosphorIcon(PhosphorIconsRegular.house),
                       selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
                       label: 'Home',
                     ),
-                    NavigationDestination(
+                    UnaNavigationDestination(
                       icon: const PhosphorIcon(PhosphorIconsRegular.usersThree),
                       selectedIcon: const PhosphorIcon(
                         PhosphorIconsFill.usersThree,
@@ -97,17 +97,17 @@ class SocialShell extends StatelessWidget {
                       label: 'Friends',
                       badgeCount: session.incomingRequests.length,
                     ),
-                    const NavigationDestination(
+                    const UnaNavigationDestination(
                       icon: PhosphorIcon(PhosphorIconsRegular.usersFour),
                       selectedIcon: PhosphorIcon(PhosphorIconsFill.usersFour),
                       label: 'Groups',
                     ),
-                    const NavigationDestination(
+                    const UnaNavigationDestination(
                       icon: PhosphorIcon(PhosphorIconsRegular.storefront),
                       selectedIcon: PhosphorIcon(PhosphorIconsFill.storefront),
                       label: 'Marketplace',
                     ),
-                    const NavigationDestination(
+                    const UnaNavigationDestination(
                       icon: PhosphorIcon(PhosphorIconsRegular.calendarStar),
                       selectedIcon: PhosphorIcon(
                         PhosphorIconsFill.calendarStar,
@@ -115,7 +115,7 @@ class SocialShell extends StatelessWidget {
                       label: 'Events',
                       showInBottomBar: false,
                     ),
-                    NavigationDestination(
+                    UnaNavigationDestination(
                       icon: const PhosphorIcon(PhosphorIconsRegular.bell),
                       selectedIcon: const PhosphorIcon(PhosphorIconsFill.bell),
                       label: 'Notifications',
@@ -123,7 +123,7 @@ class SocialShell extends StatelessWidget {
                       showInTopBar: false,
                       showInBottomBar: false,
                     ),
-                    NavigationDestination(
+                    UnaNavigationDestination(
                       icon: const PhosphorIcon(
                         PhosphorIconsRegular.messengerLogo,
                       ),
@@ -135,7 +135,7 @@ class SocialShell extends StatelessWidget {
                       showInTopBar: false,
                       showInBottomBar: false,
                     ),
-                    NavigationDestination(
+                    UnaNavigationDestination(
                       icon: PersonAvatar(People.me, size: portrait),
                       selectedIcon: _RingedPortrait(size: portrait),
                       label: 'Menu',
@@ -179,7 +179,7 @@ class _RingedPortrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(1.5),
       decoration: BoxDecoration(
@@ -225,11 +225,11 @@ class _SearchPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     void open() => context.pushPage<void>((context) => const SearchScreen());
     if (compact) {
-      return IconButton.secondary(
+      return UnaIconButton.secondary(
         icon: const PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
         semanticLabel: 'Search',
         onPressed: open,
@@ -295,13 +295,13 @@ class _BarButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return IndicatorBadge(
+    final scheme = UnaTheme.of(context).colorScheme;
+    return UnaIndicatorBadge(
       count: count,
       semanticLabel: '$count unread',
-      child: IconButton.secondary(
-        size: ButtonSize.lg,
-        style: ButtonTheme(
+      child: UnaIconButton.secondary(
+        size: UnaButtonSize.lg,
+        style: UnaButtonTheme(
           backgroundColor: selected ? scheme.accent : scheme.muted,
           foregroundColor: selected ? scheme.tint : scheme.foreground,
           hoverBackgroundColor: selected ? scheme.accent : scheme.secondary,
@@ -321,40 +321,40 @@ class _AccountMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final dark = themeModeProvider.of(context).value == ThemeMode.dark;
+    final theme = UnaTheme.of(context);
+    final dark = themeModeProvider.of(context).value == UnaThemeMode.dark;
     final glass = liquidGlassProvider.of(context);
-    return DropdownMenu(
+    return UnaDropdownMenu(
       items: [
-        MenuItem(
+        UnaMenuItem(
           leading: PersonAvatar(People.me, size: 28),
           onPressed: () => openProfile(context, People.me),
           child: Text(People.me.name),
         ),
-        const MenuDivider(),
-        MenuItem(
+        const UnaMenuDivider(),
+        UnaMenuItem(
           leading: const PhosphorIcon(PhosphorIconsRegular.bookmarkSimple),
           onPressed: () => openSaved(context),
           child: const Text('Saved'),
         ),
-        MenuItem(
+        UnaMenuItem(
           leading: const PhosphorIcon(PhosphorIconsRegular.gearSix),
           onPressed: () =>
               context.pushPage<void>((context) => const SettingsScreen()),
           child: const Text('Settings & privacy'),
         ),
-        MenuItem(
+        UnaMenuItem(
           leading: PhosphorIcon(
             dark ? PhosphorIconsRegular.sun : PhosphorIconsRegular.moon,
           ),
           onPressed: () => toggleThemeMode(context),
           child: Text(dark ? 'Light mode' : 'Dark mode'),
         ),
-        MenuItem(
+        UnaMenuItem(
           leading: const PhosphorIcon(PhosphorIconsRegular.drop),
           items: [
             for (final mode in LiquidGlassMode.values)
-              MenuItem(
+              UnaMenuItem(
                 leading: mode == glass.value
                     ? const PhosphorIcon(PhosphorIconsBold.check)
                     : const SizedBox.square(dimension: 16),
@@ -368,8 +368,8 @@ class _AccountMenu extends StatelessWidget {
           ],
           child: const Text('Liquid Glass'),
         ),
-        const MenuDivider(),
-        MenuItem(
+        const UnaMenuDivider(),
+        UnaMenuItem(
           leading: const PhosphorIcon(PhosphorIconsRegular.signOut),
           onPressed: () => showSocialToast(
             context,
@@ -401,7 +401,7 @@ class _MobileAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final session = context.social;
 
     Widget action({
@@ -412,14 +412,14 @@ class _MobileAppBar extends StatelessWidget {
       required int count,
     }) {
       final selected = destination == target;
-      return IndicatorBadge(
+      return UnaIndicatorBadge(
         count: count,
         overhang: 0,
         offset: const Offset(0, 2),
         semanticLabel: '$count unread',
-        child: IconButton(
+        child: UnaIconButton(
           icon: PhosphorIcon(selected ? selectedIcon : icon),
-          style: ButtonTheme(
+          style: UnaButtonTheme(
             foregroundColor: selected ? theme.colorScheme.tint : null,
           ),
           semanticLabel: label,
@@ -428,11 +428,11 @@ class _MobileAppBar extends StatelessWidget {
       );
     }
 
-    return AppBar(
+    return UnaAppBar(
       actionsGap: 0,
       leading: SocialLogo(onPressed: () => context.goTo(Destination.home)),
       actions: [
-        IconButton(
+        UnaIconButton(
           icon: const PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
           semanticLabel: 'Search',
           onPressed: () =>

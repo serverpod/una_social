@@ -40,7 +40,7 @@ class SideRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     return Pressable(
       onPressed: onPressed,
@@ -132,7 +132,7 @@ class ShortcutsColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ListenableBuilder(
       listenable: context.social,
       builder: (context, _) => Column(
@@ -152,7 +152,7 @@ class ShortcutsColumn extends StatelessWidget {
             ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-            child: const Divider(margin: EdgeInsets.zero),
+            child: const UnaDivider(margin: EdgeInsets.zero),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 4),
@@ -200,7 +200,7 @@ class ContactsColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final session = context.social;
     final birthdays = Birthdays.today;
@@ -218,8 +218,10 @@ class ContactsColumn extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Card(
-              style: CardTheme(padding: EdgeInsets.all(theme.gap(GapSize.md))),
+            UnaCard(
+              style: UnaCardTheme(
+                padding: EdgeInsets.all(theme.gap(GapSize.md)),
+              ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -264,19 +266,19 @@ class ContactsColumn extends StatelessWidget {
                       ),
                     ),
                   ),
-                  IconButton.ghost(
-                    size: ButtonSize.sm,
+                  UnaIconButton.ghost(
+                    size: UnaButtonSize.sm,
                     icon: const PhosphorIcon(PhosphorIconsRegular.videoCamera),
                     semanticLabel: 'New room',
                     onPressed: () => showSocialToast(
                       context,
                       'Room created',
                       description: 'Share the link to invite friends.',
-                      variant: ToastVariant.success,
+                      variant: UnaToastVariant.success,
                     ),
                   ),
-                  IconButton.ghost(
-                    size: ButtonSize.sm,
+                  UnaIconButton.ghost(
+                    size: UnaButtonSize.sm,
                     icon: const PhosphorIcon(
                       PhosphorIconsRegular.magnifyingGlass,
                     ),
@@ -297,7 +299,7 @@ class ContactsColumn extends StatelessWidget {
               ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-              child: const Divider(margin: EdgeInsets.zero),
+              child: const UnaDivider(margin: EdgeInsets.zero),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 0, 8, 4),
@@ -313,7 +315,7 @@ class ContactsColumn extends StatelessWidget {
               leading: SizedBox(
                 width: 36,
                 height: 36,
-                child: AvatarGroup(
+                child: UnaAvatarGroup(
                   size: 24,
                   children: [
                     Image.asset(People.jonas.photo, fit: BoxFit.cover),

@@ -5,7 +5,7 @@ import 'package:una/una.dart';
 import 'package:una_social/data.dart';
 
 /// Shorthands for the theme's scales, used across the screens.
-extension SocialMetrics on ThemeData {
+extension SocialMetrics on UnaThemeData {
   double gap(GapSize size) => layoutTheme.gap(size);
 
   bool get isPhone => formFactor == FormFactor.mobile;
@@ -22,7 +22,7 @@ extension SocialMetrics on ThemeData {
   /// A pill-shaped text field on the muted fill, with no outline: the
   /// comment field and the message composer.
   ///
-  /// The focus ring is the theme's own decoration (`ThemeData.decoration`),
+  /// The focus ring is the theme's own decoration (`UnaThemeData.decoration`),
   /// baked on the control radius, so a field that only rounds its `border`
   /// keeps a rounded-rectangle ring around a pill. [buttonDecoration] sets
   /// the ring on the same radius as the border.
@@ -56,10 +56,10 @@ class PersonAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final side = size ?? theme.avatarMd;
-    Widget avatar = Avatar(
+    Widget avatar = UnaAvatar(
       person.photo,
       size: Size.square(side),
       fallback: Text(person.initials),
@@ -82,7 +82,7 @@ class PersonAvatar extends StatelessWidget {
             shape: BoxShape.circle,
             color: scheme.card,
           ),
-          child: Avatar(
+          child: UnaAvatar(
             person.photo,
             size: Size.square(side - ring * 3.6),
             fallback: Text(person.initials),
@@ -157,10 +157,10 @@ class ReactionDisc extends StatelessWidget {
 }
 
 /// Starts loading the photographs [assets] into the image cache, so a
-/// [RevealImage] of one is simply there when it is built.
+/// [UnaRevealImage] of one is simply there when it is built.
 void precachePhotos(BuildContext context, Iterable<String> assets) {
   for (final asset in assets) {
-    unawaited(RevealImage.precache(context, AssetImage(asset)));
+    unawaited(UnaRevealImage.precache(context, AssetImage(asset)));
   }
 }
 
@@ -183,8 +183,8 @@ class Photo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    Widget image = RevealImage.asset(
+    final theme = UnaTheme.of(context);
+    Widget image = UnaRevealImage.asset(
       asset,
       fit: BoxFit.cover,
       semanticLabel: semanticLabel,
@@ -214,7 +214,7 @@ class SectionHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -258,7 +258,7 @@ class PageTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -304,7 +304,7 @@ class DateTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     return Container(
       width: size,
@@ -350,21 +350,21 @@ void showSocialToast(
   BuildContext context,
   String title, {
   String? description,
-  ToastVariant variant = ToastVariant.neutral,
+  UnaToastVariant variant = UnaToastVariant.neutral,
   String? actionLabel,
   VoidCallback? onAction,
 }) {
-  final toaster = Toaster.of(context);
+  final toaster = UnaToaster.of(context);
   late final Object id;
   id = toaster.show(
-    Toast(
+    UnaToast(
       variant: variant,
       title: Text(title),
       description: description == null ? null : Text(description),
       action: actionLabel == null
           ? null
-          : Button.outline(
-              size: ButtonSize.sm,
+          : UnaButton.outline(
+              size: UnaButtonSize.sm,
               onPressed: () {
                 toaster.dismiss(id);
                 onAction?.call();

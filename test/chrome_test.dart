@@ -18,8 +18,8 @@ void main() {
     final logo = tester.getRect(find.byType(SocialLogo));
     final account = tester.getRect(
       find.descendant(
-        of: find.byType(AppBar),
-        matching: find.byType(DropdownMenu),
+        of: find.byType(UnaAppBar),
+        matching: find.byType(UnaDropdownMenu),
       ),
     );
     final shortcuts = tester.getRect(find.byType(ShortcutsColumn));
@@ -37,7 +37,7 @@ void main() {
         .descendant(of: field, matching: find.byType(Decorator))
         .first;
     final height = tester.getSize(decorator).height;
-    final theme = Theme.of(tester.element(decorator));
+    final theme = UnaTheme.of(tester.element(decorator));
     final decoration = theme.decoration.merge(
       tester.widget<Decorator>(decorator).decoration,
     );
@@ -66,7 +66,7 @@ void main() {
       find
           .ancestor(
             of: find.text('Write a comment…').first,
-            matching: find.byType(TextField),
+            matching: find.byType(UnaTextField),
           )
           .first,
     );
@@ -79,7 +79,7 @@ void main() {
     await goTo(tester, Destination.messages);
     expectPill(
       tester,
-      find.ancestor(of: find.text('Aa'), matching: find.byType(TextField)),
+      find.ancestor(of: find.text('Aa'), matching: find.byType(UnaTextField)),
     );
   });
 }
