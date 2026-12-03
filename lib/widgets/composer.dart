@@ -142,7 +142,6 @@ Future<void> showComposer(
       context: context,
       builder: (context) => UnaSheet(
         title: const Text('Create post'),
-        detents: const [UnaSheetDetent.fraction(.92)],
         child: composer,
       ),
     );

@@ -98,6 +98,30 @@ void main() {
     expect(find.text('Hello from the test'), findsOneWidget);
   });
 
+  testWidgets('on a phone the composer\'s sheet is as tall as what it holds', (
+    tester,
+  ) async {
+    await pumpApp(tester, size: phoneSize);
+    await tester.tap(find.text('What\'s on your mind, Alex?'));
+    await settle(tester, frames: 20);
+    double titleTop() => tester.getRect(find.text('Create post')).top;
+    final post = find.descendant(
+      of: find.byType(UnaSheet),
+      matching: find.text('Post'),
+    );
+
+    // The sheet ends under its button, not most of a screen above it.
+    final closed = titleTop();
+    expect(closed, greaterThan(phoneSize.height * .4));
+    expect(tester.getRect(post).bottom, greaterThan(phoneSize.height - 80));
+
+    // And grows when the photo library opens.
+    await tester.tap(find.bySemanticsLabel('Photo').last);
+    await settle(tester, frames: 20);
+    expect(titleTop(), lessThan(closed - 100));
+    expect(tester.getRect(post).bottom, greaterThan(phoneSize.height - 80));
+  });
+
   testWidgets('confirming a request makes a friend', (tester) async {
     await pumpApp(tester);
     await goTo(tester, Destination.friends);

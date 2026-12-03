@@ -56,6 +56,11 @@ up the same way.
   `underBars` adds their heights to it. The story viewer has no scaffold: its reply row is in a
   `KeyboardAvoider` and the picture stays put. Nothing reads
   `MediaQuery.viewInsets`.
+- **A sheet is as tall as what it holds**: no `detents` unless it has a
+  reason to stand at a size of its own. The post composer's had
+  `UnaSheetDetent.fraction(.92)` and stood most of a screen tall over a
+  form a third of it; without, it ends under its button and grows when
+  the photo library opens (`interactions_test.dart`).
 - **Photographs are `UnaRevealImage`s** (`Photo` is one): a placeholder,
   then the exposure reveal. What the app can see coming is precached
   (`precachePhotos`) so it is simply there: the feed's photos and the
