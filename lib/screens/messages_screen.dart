@@ -97,8 +97,12 @@ class _PhoneMessagesState extends State<_PhoneMessages> {
           ),
         ],
       ),
-      resizeToAvoidBottomInset: true,
-      body: Thread(chat, showHeader: false),
+      // The composer rides the keyboard; the messages scroll under it.
+      footer: ColoredBox(
+        color: UnaTheme.of(context).colorScheme.background,
+        child: SafeArea(top: false, child: ThreadComposer(chat)),
+      ),
+      body: ThreadMessages(chat, underBars: true),
     ),
   );
 
@@ -403,24 +407,83 @@ class _ThreadTitle extends StatelessWidget {
   }
 }
 
-/// A conversation: the messages, newest at the bottom, the other side
-/// typing when they are, and the composer.
-class Thread extends StatefulWidget {
-  const Thread(this.chat, {this.showHeader = true, super.key});
+/// A conversation in a pane: its header, the messages, newest at the
+/// bottom, and the composer under them.
+///
+/// A phone's page has an app bar for the header and puts the composer in
+/// its scaffold's footer, which rides the keyboard: see [ThreadMessages]
+/// and [ThreadComposer].
+class Thread extends StatelessWidget {
+  const Thread(this.chat, {super.key});
 
   final Chat chat;
 
-  /// Whether the thread draws its own header: a page with an app bar has
-  /// one already.
-  final bool showHeader;
-
   @override
-  State<Thread> createState() => _ThreadState();
+  Widget build(BuildContext context) {
+    final theme = UnaTheme.of(context);
+    final scheme = theme.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: theme.gap(GapSize.md),
+            vertical: theme.gap(GapSize.sm),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: _ThreadTitle(chat),
+                ),
+              ),
+              UnaIconButton.ghost(
+                icon: PhosphorIcon(PhosphorIconsFill.phone, color: scheme.tint),
+                semanticLabel: 'Voice call',
+                onPressed: () => _call(context, chat, video: false),
+              ),
+              UnaIconButton.ghost(
+                icon: PhosphorIcon(
+                  PhosphorIconsFill.videoCamera,
+                  color: scheme.tint,
+                ),
+                semanticLabel: 'Video call',
+                onPressed: () => _call(context, chat, video: true),
+              ),
+              UnaIconButton.ghost(
+                icon: PhosphorIcon(PhosphorIconsFill.info, color: scheme.tint),
+                semanticLabel: 'Conversation details',
+                onPressed: () => openProfile(context, chat.person),
+              ),
+            ],
+          ),
+        ),
+        const UnaDivider(margin: EdgeInsets.zero),
+        Expanded(child: ThreadMessages(chat)),
+        ThreadComposer(chat),
+      ],
+    );
+  }
 }
 
-class _ThreadState extends State<Thread> {
-  final _text = TextEditingController();
-  final _focus = FocusNode(debugLabel: 'Message');
+/// A conversation's messages, newest at the bottom, and the other side
+/// typing when they are.
+class ThreadMessages extends StatefulWidget {
+  const ThreadMessages(this.chat, {this.underBars = false, super.key});
+
+  final Chat chat;
+
+  /// Whether this is a scaffold's body, with the app bar and the composer
+  /// laid over its ends: the messages then keep clear of both, and scroll
+  /// under them.
+  final bool underBars;
+
+  @override
+  State<ThreadMessages> createState() => _ThreadMessagesState();
+}
+
+class _ThreadMessagesState extends State<ThreadMessages> {
   late final SocialSession _session = context.social;
 
   @override
@@ -430,12 +493,98 @@ class _ThreadState extends State<Thread> {
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _session.markChatRead(widget.chat),
     );
-    _text.addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
     if (_session.visibleChat == widget.chat.id) _session.visibleChat = null;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = UnaTheme.of(context);
+    final chat = widget.chat;
+    // A padding of our own replaces the chat list's insets for the bars a
+    // scaffold lays over its body, as a `ListView`'s does: their heights go
+    // in with it.
+    final bars = widget.underBars
+        ? MediaQuery.paddingOf(context)
+        : EdgeInsets.zero;
+    return ListenableBuilder(
+      listenable: _session,
+      builder: (context, _) {
+        final messages = _session.messagesOf(chat);
+        final typing = _session.isTyping(chat);
+        if (messages.isEmpty && !typing) {
+          return Padding(
+            padding: EdgeInsets.only(top: bars.top, bottom: bars.bottom),
+            child: _EmptyThread(
+              chat,
+              onQuick: (text) => _session.send(chat, text),
+            ),
+          );
+        }
+        return UnaChatList<ChatMessage>(
+          messages: messages,
+          idOf: (message) => message.id,
+          sameGroup: (previous, next) =>
+              previous.fromMe == next.fromMe && next.time == null,
+          directionOf: (message) => message.fromMe
+              ? UnaChatBubbleDirection.outgoing
+              : UnaChatBubbleDirection.incoming,
+          padding:
+              EdgeInsets.all(theme.gap(GapSize.md)) +
+              EdgeInsets.only(top: bars.top, bottom: bars.bottom),
+          footer: typing
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      PersonAvatar(chat.person, size: 28),
+                      const Gap.sm(),
+                      const UnaChatBubble(
+                        direction: UnaChatBubbleDirection.incoming,
+                        child: UnaTypingIndicator(),
+                      ),
+                    ],
+                  ),
+                )
+              : null,
+          itemBuilder: (context, item) => _Message(chat: chat, item: item),
+        );
+      },
+    );
+  }
+}
+
+/// The composer of a conversation: a field that sends on Enter, a button
+/// for a photo and one that is a like until there is something to send.
+///
+/// On a phone it is the page's `UnaScaffold.footer`, on the page's own
+/// colour, so it rides the keyboard and the messages pass under it.
+class ThreadComposer extends StatefulWidget {
+  const ThreadComposer(this.chat, {super.key});
+
+  final Chat chat;
+
+  @override
+  State<ThreadComposer> createState() => _ThreadComposerState();
+}
+
+class _ThreadComposerState extends State<ThreadComposer> {
+  final _text = TextEditingController();
+  final _focus = FocusNode(debugLabel: 'Message');
+
+  @override
+  void initState() {
+    super.initState();
+    _text.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
     _text.dispose();
     _focus.dispose();
     super.dispose();
@@ -444,7 +593,7 @@ class _ThreadState extends State<Thread> {
   void _send([String? quick]) {
     final text = (quick ?? _text.text).trim();
     if (text.isEmpty) return;
-    _session.send(widget.chat, text);
+    context.social.send(widget.chat, text);
     _text.clear();
     if (quick == null) _focus.requestFocus();
   }
@@ -453,150 +602,64 @@ class _ThreadState extends State<Thread> {
   Widget build(BuildContext context) {
     final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
-    final chat = widget.chat;
-    return ListenableBuilder(
-      listenable: _session,
-      builder: (context, _) {
-        final messages = _session.messagesOf(chat);
-        final typing = _session.isTyping(chat);
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (widget.showHeader) ...[
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: theme.gap(GapSize.md),
-                  vertical: theme.gap(GapSize.sm),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: _ThreadTitle(chat),
-                      ),
-                    ),
-                    UnaIconButton.ghost(
-                      icon: PhosphorIcon(
-                        PhosphorIconsFill.phone,
-                        color: scheme.tint,
-                      ),
-                      semanticLabel: 'Voice call',
-                      onPressed: () => _call(context, chat, video: false),
-                    ),
-                    UnaIconButton.ghost(
-                      icon: PhosphorIcon(
-                        PhosphorIconsFill.videoCamera,
-                        color: scheme.tint,
-                      ),
-                      semanticLabel: 'Video call',
-                      onPressed: () => _call(context, chat, video: true),
-                    ),
-                    UnaIconButton.ghost(
-                      icon: PhosphorIcon(
-                        PhosphorIconsFill.info,
-                        color: scheme.tint,
-                      ),
-                      semanticLabel: 'Conversation details',
-                      onPressed: () => openProfile(context, chat.person),
-                    ),
-                  ],
-                ),
-              ),
-              const UnaDivider(margin: EdgeInsets.zero),
-            ],
-            Expanded(
-              child: messages.isEmpty && !typing
-                  ? _EmptyThread(chat, onQuick: _send)
-                  : UnaChatList<ChatMessage>(
-                      messages: messages,
-                      idOf: (message) => message.id,
-                      sameGroup: (previous, next) =>
-                          previous.fromMe == next.fromMe && next.time == null,
-                      directionOf: (message) => message.fromMe
-                          ? UnaChatBubbleDirection.outgoing
-                          : UnaChatBubbleDirection.incoming,
-                      padding: EdgeInsets.all(theme.gap(GapSize.md)),
-                      footer: typing
-                          ? Padding(
-                              padding: const EdgeInsets.only(top: 8),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  PersonAvatar(chat.person, size: 28),
-                                  const Gap.sm(),
-                                  const UnaChatBubble(
-                                    direction: UnaChatBubbleDirection.incoming,
-                                    child: UnaTypingIndicator(),
-                                  ),
-                                ],
-                              ),
-                            )
-                          : null,
-                      itemBuilder: (context, item) =>
-                          _Message(chat: chat, item: item),
-                    ),
+    final empty = _text.text.trim().isEmpty;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        theme.gap(GapSize.md),
+        theme.gap(GapSize.sm),
+        theme.gap(GapSize.md),
+        theme.gap(GapSize.md),
+      ),
+      child: Row(
+        children: [
+          UnaIconButton.ghost(
+            icon: PhosphorIcon(
+              PhosphorIconsFill.plusCircle,
+              color: scheme.tint,
             ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                theme.gap(GapSize.md),
-                theme.gap(GapSize.sm),
-                theme.gap(GapSize.md),
-                theme.gap(GapSize.md) +
-                    (widget.showHeader
-                        ? 0
-                        : MediaQuery.paddingOf(context).bottom),
-              ),
-              child: Row(
-                children: [
-                  UnaIconButton.ghost(
+            semanticLabel: 'More',
+            onPressed: () => _send('📷 Sent a photo'),
+          ),
+          Expanded(
+            child: UnaTextField(
+              controller: _text,
+              focusNode: _focus,
+              placeholder: const Text('Aa'),
+              textInputAction: TextInputAction.send,
+              onSubmitted: (_) => _send(),
+              // A phone's browser unfocuses a field on a tap outside it,
+              // Send included: there the keyboard stays until the list is
+              // dragged.
+              onTapOutside: theme.isPhone ? (_) {} : null,
+              decoration: theme.pillFieldDecoration,
+            ),
+          ),
+          const Gap.xs(),
+          ContentSwitch(
+            value: empty,
+            direction: 0,
+            child: empty
+                ? UnaIconButton.ghost(
+                    key: const ValueKey('like'),
                     icon: PhosphorIcon(
-                      PhosphorIconsFill.plusCircle,
+                      PhosphorIconsFill.thumbsUp,
                       color: scheme.tint,
                     ),
-                    semanticLabel: 'More',
-                    onPressed: () => _send('📷 Sent a photo'),
-                  ),
-                  Expanded(
-                    child: UnaTextField(
-                      controller: _text,
-                      focusNode: _focus,
-                      placeholder: const Text('Aa'),
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (_) => _send(),
-                      decoration: theme.pillFieldDecoration,
+                    semanticLabel: 'Send a like',
+                    onPressed: () => _send('👍'),
+                  )
+                : UnaIconButton.ghost(
+                    key: const ValueKey('send'),
+                    icon: PhosphorIcon(
+                      PhosphorIconsFill.paperPlaneRight,
+                      color: scheme.tint,
                     ),
+                    semanticLabel: 'Send',
+                    onPressed: _send,
                   ),
-                  const Gap.xs(),
-                  ContentSwitch(
-                    value: _text.text.trim().isEmpty,
-                    direction: 0,
-                    child: _text.text.trim().isEmpty
-                        ? UnaIconButton.ghost(
-                            key: const ValueKey('like'),
-                            icon: PhosphorIcon(
-                              PhosphorIconsFill.thumbsUp,
-                              color: scheme.tint,
-                            ),
-                            semanticLabel: 'Send a like',
-                            onPressed: () => _send('👍'),
-                          )
-                        : UnaIconButton.ghost(
-                            key: const ValueKey('send'),
-                            icon: PhosphorIcon(
-                              PhosphorIconsFill.paperPlaneRight,
-                              color: scheme.tint,
-                            ),
-                            semanticLabel: 'Send',
-                            onPressed: _send,
-                          ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        );
-      },
+          ),
+        ],
+      ),
     );
   }
 }

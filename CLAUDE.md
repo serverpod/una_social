@@ -48,6 +48,14 @@ up the same way.
   bare `TextStyle(fontWeight:)` for a whole text — inside a `TextSpan` of a
   styled `Text` is fine.
 - Nothing is a dead end: a control with nowhere to go answers with a toast.
+- **The keyboard is una's job; a screen only has to scroll** (una's
+  keyboard guide). A phone's conversation is a `UnaScaffold` with
+  `ThreadMessages` as its body and `ThreadComposer` as its `footer`,
+  which rides the keyboard; the `UnaChatList` has a padding of its own,
+  which replaces its insets for the bars laid over a scaffold's body, so
+  `underBars` adds their heights to it. The story viewer has no scaffold: its reply row is in a
+  `KeyboardAvoider` and the picture stays put. Nothing reads
+  `MediaQuery.viewInsets`.
 - **Photographs are `UnaRevealImage`s** (`Photo` is one): a placeholder,
   then the exposure reveal. What the app can see coming is precached
   (`precachePhotos`) so it is simply there: the feed's photos and the
@@ -71,6 +79,13 @@ up the same way.
 - `test/chrome_test.dart` holds the desktop top bar to Home's width on a
   wide window, and the comment field, the message composer and their
   focus rings to pills.
+- `test/keyboard_test.dart` gives a phone (390 × 844) a keyboard and
+  types in every text field of every screen that has one: the feed's
+  comment fields, the post composer's sheet, the three search fields, the
+  search page, a conversation and a story's reply. Each field has to end
+  above the keys with nothing overflowing (`expectFieldsClearTheKeyboard`,
+  from una's keyboard guide). A new screen with a text field gets a test
+  there.
 - `test/app_icons_test.dart` paints the logo mark;
   `UPDATE_APP_ICONS=1 flutter test test/app_icons_test.dart` writes the
   web icons from it.

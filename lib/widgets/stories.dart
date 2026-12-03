@@ -397,54 +397,69 @@ class _StoryViewerState extends State<StoryViewer>
               ],
             ),
           ),
-          PositionedDirectional(
-            start: 12,
-            end: 12,
-            bottom: (theme.isPhone ? padding.bottom : 0) + 12,
-            child: Row(
-              children: [
-                Expanded(
-                  child: UnaTextField(
-                    placeholder: Text('Reply to ${story.person.firstName}…'),
-                    onTap: _progress.stop,
-                    onSubmitted: (text) {
-                      if (text.trim().isEmpty) return;
-                      showSocialToast(
-                        context,
-                        'Reply sent to ${story.person.firstName}',
-                        variant: UnaToastVariant.success,
-                      );
-                      _progress.forward();
-                    },
-                    style: theme.textTheme.small.copyWith(color: white),
-                    placeholderStyle: theme.textTheme.small.copyWith(
-                      color: white.withValues(alpha: .7),
-                    ),
-                    decoration: UnaDecoration(
-                      color: white.withValues(alpha: .12),
-                      border: UnaBorder.all(
-                        color: white.withValues(alpha: .35),
-                        borderRadius: BorderRadius.circular(22),
+          // A phone's picture stays where it is under the keyboard and the
+          // reply rides up over it: this page has no scaffold to make the
+          // room. Neither wrapper takes a tap meant for the halves below.
+          Positioned.fill(
+            child: KeyboardAvoider(
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    12,
+                    0,
+                    12,
+                    (theme.isPhone ? padding.bottom : 0) + 12,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: UnaTextField(
+                          placeholder: Text(
+                            'Reply to ${story.person.firstName}…',
+                          ),
+                          onTap: _progress.stop,
+                          onSubmitted: (text) {
+                            if (text.trim().isEmpty) return;
+                            showSocialToast(
+                              context,
+                              'Reply sent to ${story.person.firstName}',
+                              variant: UnaToastVariant.success,
+                            );
+                            _progress.forward();
+                          },
+                          style: theme.textTheme.small.copyWith(color: white),
+                          placeholderStyle: theme.textTheme.small.copyWith(
+                            color: white.withValues(alpha: .7),
+                          ),
+                          decoration: UnaDecoration(
+                            color: white.withValues(alpha: .12),
+                            border: UnaBorder.all(
+                              color: white.withValues(alpha: .35),
+                              borderRadius: BorderRadius.circular(22),
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                      const Gap.sm(),
+                      UnaIconButton.ghost(
+                        icon: PopIn(
+                          visible: true,
+                          key: ValueKey(_liked),
+                          child: PhosphorIcon(
+                            _liked
+                                ? PhosphorIconsFill.heart
+                                : PhosphorIconsRegular.heart,
+                            color: _liked ? Reaction.love.color : white,
+                          ),
+                        ),
+                        semanticLabel: 'Love this story',
+                        onPressed: () => setState(() => _liked = !_liked),
+                      ),
+                    ],
                   ),
                 ),
-                const Gap.sm(),
-                UnaIconButton.ghost(
-                  icon: PopIn(
-                    visible: true,
-                    key: ValueKey(_liked),
-                    child: PhosphorIcon(
-                      _liked
-                          ? PhosphorIconsFill.heart
-                          : PhosphorIconsRegular.heart,
-                      color: _liked ? Reaction.love.color : white,
-                    ),
-                  ),
-                  semanticLabel: 'Love this story',
-                  onPressed: () => setState(() => _liked = !_liked),
-                ),
-              ],
+              ),
             ),
           ),
         ],
@@ -459,14 +474,18 @@ class _StoryViewerState extends State<StoryViewer>
         autofocus: true,
         child: ColoredBox(
           color: const Color(0xFF0B0B10),
-          child: theme.isPhone
-              ? viewer
-              : Center(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 24),
-                    child: AspectRatio(aspectRatio: 9 / 16, child: viewer),
+          // The card of a tablet or a desktop ends at the keyboard whole.
+          child: KeyboardAvoider(
+            enabled: !theme.isPhone,
+            child: theme.isPhone
+                ? viewer
+                : Center(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 24),
+                      child: AspectRatio(aspectRatio: 9 / 16, child: viewer),
+                    ),
                   ),
-                ),
+          ),
         ),
       ),
     );
