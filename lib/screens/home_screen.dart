@@ -47,13 +47,15 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // The posts' photos load while the skeletons stand in, so the feed
-    // arrives with its pictures; the stories' photos are what the story
-    // viewer opens on.
+    // The first posts' photos load while the skeletons stand in, so the
+    // feed arrives with its pictures; the stories' photos are in the row
+    // at the top and what the story viewer opens on. Not the whole feed:
+    // in an older phone's browser that was some fifty megabytes decoded at
+    // once, and a post further down reveals its photo as it comes in.
     if (_precached) return;
     _precached = true;
     precachePhotos(context, [
-      for (final post in context.social.feed) ...post.photos,
+      for (final post in context.social.feed.take(3)) ...post.photos,
       for (final story in Stories.all) story.photo,
     ]);
   }

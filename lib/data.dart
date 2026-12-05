@@ -5,7 +5,7 @@ import 'package:una/una.dart';
 /// notifications. Every person, group and business is fictional; the
 /// photographs are from Unsplash (see `assets/images/README.md`).
 
-String _img(String name) => 'assets/images/$name.jpg';
+String _img(String name) => 'assets/images/$name.webp';
 
 /// Someone on Una Social.
 @immutable

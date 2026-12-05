@@ -40,7 +40,7 @@ up the same way.
 - The desktop Home has three columns that scroll on their own, under the
   bar, so the side columns stay put while the feed moves.
 - `data.dart` is all the content. People are `People.*`; images are
-  `assets/images/*.jpg`, credited in `assets/images/README.md`.
+  `assets/images/*.webp`, credited in `assets/images/README.md`.
 
 ## Rules the screens follow
 

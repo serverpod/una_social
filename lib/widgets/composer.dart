@@ -171,12 +171,12 @@ class Composer extends StatefulWidget {
 
   /// The pictures the composer offers in place of a camera roll.
   static const library = [
-    'assets/images/post_lisbon_1.jpg',
-    'assets/images/story_coast.jpg',
-    'assets/images/post_breakfast.jpg',
-    'assets/images/story_meadow.jpg',
-    'assets/images/post_hike.jpg',
-    'assets/images/post_puppy.jpg',
+    'assets/images/post_lisbon_1.webp',
+    'assets/images/story_coast.webp',
+    'assets/images/post_breakfast.webp',
+    'assets/images/story_meadow.webp',
+    'assets/images/post_hike.webp',
+    'assets/images/post_puppy.webp',
   ];
 
   static const feelings = [

@@ -259,9 +259,9 @@ class MemoriesScreen extends StatelessWidget {
     final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     const photos = [
-      'assets/images/story_coast.jpg',
-      'assets/images/cover_profile.jpg',
-      'assets/images/post_lisbon_3.jpg',
+      'assets/images/story_coast.webp',
+      'assets/images/cover_profile.webp',
+      'assets/images/post_lisbon_3.webp',
     ];
     return UnaScaffold(
       appBar: UnaAppBar(title: const Text('Memories')),

@@ -42,15 +42,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
     ];
     return {
       ...own,
-      'assets/images/story_coast.jpg',
-      'assets/images/post_lisbon_1.jpg',
-      'assets/images/story_meadow.jpg',
-      'assets/images/post_hike.jpg',
-      'assets/images/post_brunch.jpg',
-      'assets/images/event_concert.jpg',
-      'assets/images/post_lisbon_3.jpg',
-      'assets/images/market_camera.jpg',
-      'assets/images/post_puppy.jpg',
+      'assets/images/story_coast.webp',
+      'assets/images/post_lisbon_1.webp',
+      'assets/images/story_meadow.webp',
+      'assets/images/post_hike.webp',
+      'assets/images/post_brunch.webp',
+      'assets/images/event_concert.webp',
+      'assets/images/post_lisbon_3.webp',
+      'assets/images/market_camera.webp',
+      'assets/images/post_puppy.webp',
     }.toList();
   }
 
@@ -170,7 +170,7 @@ class _Header extends StatelessWidget {
     final friends = session.friends;
 
     final cover = UnaRevealImage.asset(
-      isMe ? 'assets/images/cover_profile.jpg' : _coverFor(person),
+      isMe ? 'assets/images/cover_profile.webp' : _coverFor(person),
       fit: BoxFit.cover,
       semanticLabel: '${person.firstName}\'s cover photo',
     );
@@ -260,7 +260,7 @@ class _Header extends StatelessWidget {
               child: UnaButton.ghost(
                 leading: const PhosphorIcon(PhosphorIconsFill.camera),
                 onPressed: () => openPhotos(context, [
-                  isMe ? 'assets/images/cover_profile.jpg' : _coverFor(person),
+                  isMe ? 'assets/images/cover_profile.webp' : _coverFor(person),
                 ]),
                 child: Text(isMe ? 'Edit cover photo' : 'View cover'),
               ),
@@ -336,14 +336,14 @@ class _Header extends StatelessWidget {
   }
 
   static String _coverFor(Person person) => switch (person.id) {
-    'jonas' => 'assets/images/post_hike.jpg',
-    'maya' => 'assets/images/post_lisbon_1.jpg',
-    'samir' => 'assets/images/post_festival.jpg',
-    'hana' => 'assets/images/post_brunch.jpg',
-    'ines' => 'assets/images/group_pottery.jpg',
-    'noah' => 'assets/images/post_puppy_2.jpg',
-    'mei' => 'assets/images/event_run.jpg',
-    _ => 'assets/images/story_coast.jpg',
+    'jonas' => 'assets/images/post_hike.webp',
+    'maya' => 'assets/images/post_lisbon_1.webp',
+    'samir' => 'assets/images/post_festival.webp',
+    'hana' => 'assets/images/post_brunch.webp',
+    'ines' => 'assets/images/group_pottery.webp',
+    'noah' => 'assets/images/post_puppy_2.webp',
+    'mei' => 'assets/images/event_run.webp',
+    _ => 'assets/images/story_coast.webp',
   };
 }
 
