@@ -41,10 +41,12 @@ jobs:
           # Ensures the repo is on the GitHub Actions Pages deployment path.
           enablement: true
 
+      # --wasm builds both: WebAssembly (skwasm) for Chromium, and the
+      # JavaScript build that Flutter's loader gives every other browser.
       - name: Build the app for the web
         run: |
           flutter pub get
-          flutter build web --release --base-href "${{ steps.pages.outputs.base_path }}/"
+          flutter build web --release --wasm --base-href "${{ steps.pages.outputs.base_path }}/"
 
       # Flutter ships debug symbol sidecars alongside the wasm/js bundles.
       # They are not served to browsers and only inflate the Pages artifact.
