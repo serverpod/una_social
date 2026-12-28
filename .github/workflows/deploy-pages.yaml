@@ -41,8 +41,8 @@ jobs:
           # Ensures the repo is on the GitHub Actions Pages deployment path.
           enablement: true
 
-      # --wasm builds both: WebAssembly (skwasm) for Chromium, and the
-      # JavaScript build that Flutter's loader gives every other browser.
+      # --wasm builds both: WebAssembly (skwasm) for Chromium and Safari
+      # (web/flutter_bootstrap.js allows it there), and JavaScript for others.
       - name: Build the app for the web
         run: |
           flutter pub get
